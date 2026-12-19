@@ -18,16 +18,16 @@
     loginTab.classList.toggle('active', !registering);
     registerTab.setAttribute('aria-selected', String(registering));
     loginTab.setAttribute('aria-selected', String(!registering));
-    title.textContent = registering ? 'Welcome to KiLab.' : 'Welcome back.';
+    title.textContent = registering ? 'Welcome to Kritrim.' : 'Welcome back.';
     description.textContent = registering ? 'Create an account to share ideas, join the Dev Zone, and help shape what we build next.' : 'Sign in to continue the conversation and explore the community.';
-    KiLab.clearStatus(authStatus);
+    Kritrim.clearStatus(authStatus);
   }
   registerTab.addEventListener('click', () => switchMode('register'));
   loginTab.addEventListener('click', () => switchMode('login'));
 
   async function showUser() {
     try {
-      const data = await KiLab.request('/api/auth/me');
+      const data = await Kritrim.request('/api/auth/me');
       authPanel.hidden = true;
       welcomePanel.hidden = false;
       document.querySelector('#signed-in-copy').textContent = `You are signed in as ${data.user.name} (${data.user.email}).`;
@@ -41,20 +41,20 @@
     const payload = Object.fromEntries(new FormData(form).entries());
     button.disabled = true;
     button.textContent = endpoint.endsWith('register') ? 'Creating account…' : 'Signing in…';
-    KiLab.clearStatus(authStatus);
+    Kritrim.clearStatus(authStatus);
     try {
-      await KiLab.request(endpoint, { method: 'POST', body: JSON.stringify(payload) });
+      await Kritrim.request(endpoint, { method: 'POST', body: JSON.stringify(payload) });
       location.href = 'dev-zone.html';
     } catch (error) {
-      KiLab.setStatus(authStatus, error.message, 'error');
+      Kritrim.setStatus(authStatus, error.message, 'error');
     } finally {
       button.disabled = false;
       button.textContent = endpoint.endsWith('register') ? 'Create your account ↗' : 'Sign in ↗';
     }
   }
   document.querySelector('#signout-button').addEventListener('click', async () => {
-    try { await KiLab.request('/api/auth/logout', { method: 'POST', body: '{}' }); location.reload(); }
-    catch (error) { KiLab.setStatus(document.querySelector('#signout-status'), error.message, 'error'); }
+    try { await Kritrim.request('/api/auth/logout', { method: 'POST', body: '{}' }); location.reload(); }
+    catch (error) { Kritrim.setStatus(document.querySelector('#signout-status'), error.message, 'error'); }
   });
   showUser();
 })();

@@ -395,7 +395,7 @@ main { overflow: clip; }
 [hidden] { display: none !important; }
 
 /* --------------------------------------------------------------------------
-   KiLab neon finish
+   Kritrim neon finish
    Restrained purple/gold glow for titles, interactive controls and key frames.
    The light theme uses softer shadows to preserve contrast and readability.
    -------------------------------------------------------------------------- */
@@ -416,7 +416,7 @@ main { overflow: clip; }
   --title-glow: 0 0 8px rgba(116, 67, 189, .13), 0 0 18px rgba(162, 123, 49, .08);
 }
 
-/* Headings and title-like labels carry the KiLab neon identity. */
+/* Headings and title-like labels carry the Kritrim neon identity. */
 h1, h2, h3, h4, h5, h6,
 .display-title, .section-title, .brand-word,
 .assembly-step h3, .build-panel h2, .contact-aside h2,

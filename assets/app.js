@@ -1,6 +1,6 @@
 (() => {
   const root = document.documentElement;
-  const savedTheme = (() => { try { return localStorage.getItem('kilab-theme'); } catch { return null; } })();
+  const savedTheme = (() => { try { return localStorage.getItem('kritrim-theme'); } catch { return null; } })();
   root.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
 
   const page = location.pathname.split('/').pop() || 'index.html';
@@ -13,7 +13,7 @@
     header.innerHTML = `
       <a class="skip-link" href="#main">Skip to content</a>
       <div class="nav-wrap container">
-        <a class="brand" href="index.html" aria-label="KiLab home">
+        <a class="brand" href="index.html" aria-label="Kritrim home">
           <img src="assets/logo.svg" alt="" width="42" height="42">
           <span class="brand-word">Ki<span>Lab</span><small>SOFTWARE, SHAPED AROUND YOU</small></span>
         </a>
@@ -37,11 +37,11 @@
           <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="42" height="42"><span class="brand-word">Ki<span>Lab</span><small>SOFTWARE, SHAPED AROUND YOU</small></span></a>
           <p>Thoughtful software support and practical digital solutions. Your next idea starts here.</p>
         </div>
-        <div class="footer-links"><strong>Explore</strong><a href="index.html">Home</a><a href="downloads.html">Downloads</a><a href="about.html">About KiLab</a><a href="dev-zone.html">Dev Zone</a></div>
+        <div class="footer-links"><strong>Explore</strong><a href="index.html">Home</a><a href="downloads.html">Downloads</a><a href="about.html">About Kritrim</a><a href="dev-zone.html">Dev Zone</a></div>
         <div class="footer-links"><strong>Work with us</strong><a href="contact.html">Contact</a><a href="contact.html#build">We will build for you</a><a href="account.html">Create an account</a></div>
         <div class="footer-note"><span class="eyebrow">A small idea can become a great tool.</span><h3>Let’s make it useful.</h3><a class="text-link" href="contact.html">Start a conversation <span>↗</span></a></div>
       </div>
-      <div class="container footer-bottom"><span>© <span data-year></span> KiLab. All rights reserved.</span><span>Built with curiosity <b>✳</b></span><a href="privacy.html">Privacy notice</a></div>`;
+      <div class="container footer-bottom"><span>© <span data-year></span> Kritrim. All rights reserved.</span><span>Built with curiosity <b>✳</b></span><a href="privacy.html">Privacy notice</a></div>`;
   }
 
   document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
@@ -58,7 +58,7 @@
   syncThemeButton();
   themeButton?.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-    try { localStorage.setItem('kilab-theme', root.dataset.theme); } catch { /* local storage may be unavailable */ }
+    try { localStorage.setItem('kritrim-theme', root.dataset.theme); } catch { /* local storage may be unavailable */ }
     syncThemeButton();
   });
 
@@ -99,7 +99,7 @@
     observer.observe(el);
   });
 
-  window.KiLab = {
+  window.Kritrim = {
     escapeHtml,
     async request(url, options = {}) {
       const response = await fetch(url, {

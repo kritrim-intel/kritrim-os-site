@@ -10,17 +10,17 @@
     const payload = Object.fromEntries(formData.entries());
     button.disabled = true;
     button.textContent = 'Sending…';
-    KiLab.clearStatus(status);
+    Kritrim.clearStatus(status);
     try {
-      const result = await KiLab.request('/api/contact', { method: 'POST', body: JSON.stringify(payload) });
+      const result = await Kritrim.request('/api/contact', { method: 'POST', body: JSON.stringify(payload) });
       if (result.admin_email_sent && result.confirmation_email_sent) {
-        KiLab.setStatus(status, `Thank you. Your message has been sent and a confirmation email is on its way. Reference: ${result.reference}.`, 'success');
+        Kritrim.setStatus(status, `Thank you. Your message has been sent and a confirmation email is on its way. Reference: ${result.reference}.`, 'success');
       } else {
-        KiLab.setStatus(status, `Your request has been saved. ${result.message} Reference: ${result.reference}.`, 'info');
+        Kritrim.setStatus(status, `Your request has been saved. ${result.message} Reference: ${result.reference}.`, 'info');
       }
       form.reset();
     } catch (error) {
-      KiLab.setStatus(status, error.message || 'We could not submit your request. Please try again.', 'error');
+      Kritrim.setStatus(status, error.message || 'We could not submit your request. Please try again.', 'error');
     } finally {
       button.disabled = false;
       button.innerHTML = 'Send your request <span>↗</span>';

@@ -19,7 +19,7 @@
 
   async function start() {
     try {
-      const data = await KiLab.request('/api/auth/me');
+      const data = await Kritrim.request('/api/auth/me');
       currentUser = data.user;
       guest.hidden = true;
       app.hidden = false;
@@ -35,14 +35,14 @@
   async function loadPosts() {
     postList.innerHTML = '<div class="empty-state">Loading community ideas…</div>';
     try {
-      const data = await KiLab.request(`/api/dev/posts?sort=${encodeURIComponent(sortSelect.value)}`);
+      const data = await Kritrim.request(`/api/dev/posts?sort=${encodeURIComponent(sortSelect.value)}`);
       if (!data.posts.length) {
         postList.innerHTML = '<div class="empty-state"><strong>The board is quiet — for now.</strong>Share the first idea and start a useful conversation.</div>';
         return;
       }
       postList.innerHTML = data.posts.map(renderPost).join('');
     } catch (error) {
-      postList.innerHTML = `<div class="empty-state"><strong>We couldn’t load the board.</strong>${KiLab.escapeHtml(error.message)}</div>`;
+      postList.innerHTML = `<div class="empty-state"><strong>We couldn’t load the board.</strong>${Kritrim.escapeHtml(error.message)}</div>`;
     }
   }
 
@@ -54,10 +54,10 @@
       return `<button type="button" class="reaction-button ${active ? 'active' : ''}" data-reaction="${emoji}" data-post-id="${post.id}" aria-pressed="${active}"><span>${emoji}</span>${count}</button>`;
     }).join('');
     const comments = (post.comments || []).map(comment => `
-      <div class="comment-item"><div class="user-avatar">${KiLab.escapeHtml(initials(comment.author))}</div><div class="comment-content"><strong>${KiLab.escapeHtml(comment.author)}</strong><time>${KiLab.escapeHtml(dateLabel(comment.created_at))}</time><p>${KiLab.escapeHtml(comment.body)}</p></div></div>`).join('');
+      <div class="comment-item"><div class="user-avatar">${Kritrim.escapeHtml(initials(comment.author))}</div><div class="comment-content"><strong>${Kritrim.escapeHtml(comment.author)}</strong><time>${Kritrim.escapeHtml(dateLabel(comment.created_at))}</time><p>${Kritrim.escapeHtml(comment.body)}</p></div></div>`).join('');
     return `<article class="post-card" data-post-card="${post.id}">
-      <div class="post-header"><div class="user-avatar">${KiLab.escapeHtml(initials(post.author))}</div><div><div class="post-author">${KiLab.escapeHtml(post.author)}</div><div class="post-date">${KiLab.escapeHtml(dateLabel(post.created_at))}</div></div></div>
-      <div class="post-body">${KiLab.escapeHtml(post.body)}</div>
+      <div class="post-header"><div class="user-avatar">${Kritrim.escapeHtml(initials(post.author))}</div><div><div class="post-author">${Kritrim.escapeHtml(post.author)}</div><div class="post-date">${Kritrim.escapeHtml(dateLabel(post.created_at))}</div></div></div>
+      <div class="post-body">${Kritrim.escapeHtml(post.body)}</div>
       <div class="post-actions">${reactionButtons}<button type="button" class="reaction-button comment-toggle" data-comment-toggle="${post.id}">Comment · ${post.comment_count}</button></div>
       <div class="comments-area" id="comments-${post.id}">
         ${comments || '<p style="color:var(--subtle);font-size:11px;margin:0 0 10px">No comments yet. Start the discussion.</p>'}
@@ -72,15 +72,15 @@
     if (!postForm.reportValidity()) return;
     const button = document.querySelector('#post-submit');
     button.disabled = true;
-    KiLab.clearStatus(postStatus);
+    Kritrim.clearStatus(postStatus);
     try {
-      await KiLab.request('/api/dev/posts', { method: 'POST', body: JSON.stringify({ body: postBody.value }) });
+      await Kritrim.request('/api/dev/posts', { method: 'POST', body: JSON.stringify({ body: postBody.value }) });
       postForm.reset(); postCount.textContent = '0';
       sortSelect.value = 'recent';
       await loadPosts();
-      KiLab.setStatus(postStatus, 'Your idea is now on the board.', 'success');
+      Kritrim.setStatus(postStatus, 'Your idea is now on the board.', 'success');
     } catch (error) {
-      KiLab.setStatus(postStatus, error.message, 'error');
+      Kritrim.setStatus(postStatus, error.message, 'error');
     } finally { button.disabled = false; }
   });
 
@@ -90,7 +90,7 @@
     if (reaction) {
       reaction.disabled = true;
       try {
-        await KiLab.request(`/api/dev/posts/${reaction.dataset.postId}/reactions`, { method: 'POST', body: JSON.stringify({ emoji: reaction.dataset.reaction }) });
+        await Kritrim.request(`/api/dev/posts/${reaction.dataset.postId}/reactions`, { method: 'POST', body: JSON.stringify({ emoji: reaction.dataset.reaction }) });
         await loadPosts();
       } catch (error) { window.alert(error.message); }
       return;
@@ -111,7 +111,7 @@
     const button = form.querySelector('button');
     button.disabled = true;
     try {
-      await KiLab.request(`/api/dev/posts/${form.dataset.commentForm}/comments`, { method: 'POST', body: JSON.stringify({ body: input.value }) });
+      await Kritrim.request(`/api/dev/posts/${form.dataset.commentForm}/comments`, { method: 'POST', body: JSON.stringify({ body: input.value }) });
       await loadPosts();
     } catch (error) { window.alert(error.message); }
     finally { button.disabled = false; }
