@@ -5,9 +5,10 @@
 
   const page = location.pathname.split('/').pop() || 'index.html';
   const navItems = [
-    ['Home', 'index.html'], ['Downloads', 'downloads.html'], ['About', 'about.html'],
-    ['Dev Zone', 'dev-zone.html']
+    ['Home', 'index.html'], ['Downloads', 'downloads.html'], ['About', 'about.html']
   ];
+  // Community entry stays disabled until the Discord server exists. Replace with a link then.
+  const communitySoon = '<span class="nav-soon" aria-disabled="true" title="Discord community: coming soon">Discord <small>soon</small></span>';
   const header = document.querySelector('#site-header');
   if (header) {
     header.innerHTML = `
@@ -15,11 +16,12 @@
       <div class="nav-wrap container">
         <a class="brand" href="index.html" aria-label="Kritrim home">
           <img src="assets/logo.svg" alt="" width="42" height="42">
-          <span class="brand-word">Ki<span>Lab</span><small>SOFTWARE, SHAPED AROUND YOU</small></span>
+          <span class="brand-word">Kritrim<small>Private by design</small></span>
         </a>
         <button class="mobile-menu-toggle icon-button" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
         <nav class="main-nav" aria-label="Main navigation">
           ${navItems.map(([label, href]) => `<a href="${href}" ${page === href ? 'aria-current="page"' : ''}>${label}</a>`).join('')}
+          ${communitySoon}
           <a class="nav-contact" href="contact.html" ${page === 'contact.html' ? 'aria-current="page"' : ''}>Let’s talk <span aria-hidden="true">↗</span></a>
         </nav>
         <div class="nav-tools">
@@ -34,14 +36,14 @@
     footer.innerHTML = `
       <div class="container footer-main">
         <div class="footer-brand-column">
-          <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="42" height="42"><span class="brand-word">Ki<span>Lab</span><small>SOFTWARE, SHAPED AROUND YOU</small></span></a>
-          <p>Thoughtful software support and practical digital solutions. Your next idea starts here.</p>
+          <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="42" height="42"><span class="brand-word">Kritrim<small>Private by design</small></span></a>
+          <p class="maker-line">Kritrim by KILabs</p>
         </div>
-        <div class="footer-links"><strong>Explore</strong><a href="index.html">Home</a><a href="downloads.html">Downloads</a><a href="about.html">About Kritrim</a><a href="dev-zone.html">Dev Zone</a></div>
+        <div class="footer-links"><strong>Explore</strong><a href="index.html">Home</a><a href="downloads.html">Downloads</a><a href="about.html">About Kritrim</a><span class="nav-soon" aria-disabled="true">Discord <small>soon</small></span></div>
         <div class="footer-links"><strong>Work with us</strong><a href="contact.html">Contact</a><a href="contact.html#build">We will build for you</a><a href="account.html">Create an account</a></div>
         <div class="footer-note"><span class="eyebrow">A small idea can become a great tool.</span><h3>Let’s make it useful.</h3><a class="text-link" href="contact.html">Start a conversation <span>↗</span></a></div>
       </div>
-      <div class="container footer-bottom"><span>© <span data-year></span> Kritrim. All rights reserved.</span><span>Built with curiosity <b>✳</b></span><a href="privacy.html">Privacy notice</a></div>`;
+      <div class="container footer-bottom"><span>© 2026 Kritrim Intelligence</span><span>Built with curiosity <b>✳</b></span><a href="privacy.html">Privacy notice</a></div>`;
   }
 
   document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
@@ -73,18 +75,6 @@
     nav.classList.remove('is-open');
     menuToggle?.setAttribute('aria-expanded', 'false');
   }));
-
-  const accountLink = document.querySelector('.nav-account');
-  fetch('/api/auth/me', { credentials: 'same-origin' }).then(async response => {
-    if (!response.ok) return null;
-    return response.json();
-  }).then(data => {
-    if (data?.user && accountLink) {
-      const firstName = data.user.name.split(' ')[0];
-      accountLink.href = 'dev-zone.html';
-      accountLink.innerHTML = `<span class="account-avatar">${escapeHtml(firstName.slice(0, 1).toUpperCase())}</span><span>${escapeHtml(firstName)}</span>`;
-    }
-  }).catch(() => {});
 
   document.querySelectorAll('[data-reveal]').forEach(el => {
     if (!('IntersectionObserver' in window)) { el.classList.add('is-visible'); return; }

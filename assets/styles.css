@@ -70,6 +70,8 @@ img, svg { max-width: 100%; }
 .main-nav .nav-contact { padding: 10px 16px; border: 1px solid var(--line); border-radius: 7px; color: var(--text); }
 .main-nav .nav-contact::after { display: none; }
 .main-nav .nav-contact span { margin-left: 7px; color: var(--gold); }
+.nav-soon { color: var(--subtle); opacity: .6; cursor: not-allowed; font-size: 13px; font-weight: 600; }
+.nav-soon small { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; margin-left: 4px; }
 .nav-tools { display: flex; align-items: center; gap: 18px; }
 .icon-button { display: grid; place-items: center; width: 39px; height: 39px; border: 1px solid var(--line-soft); border-radius: 50%; color: var(--text); background: transparent; }
 .theme-glyph { font-size: 20px; line-height: 1; }
