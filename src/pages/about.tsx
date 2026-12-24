@@ -19,7 +19,7 @@ export default function About() {
               <span className="kw-overline">Who we are</span>
               <h2 className="section-title">A software partner for the work in front of you.</h2>
               <p>Kritrim is a software support and product-development brand built around a simple idea: technology should help people make progress. We work across application experiences, technical support, and custom software solutions — with an emphasis on clear communication and practical outcomes.</p>
-              <p>Our current product is <strong>Ki</strong>, an AI chat interface. It represents the product mindset behind Kritrim: start with a real need, make the experience approachable, and keep improving it with feedback from the people who use it.</p>
+              <p>Our current product is <strong>Kritrim</strong>, an AI chat interface. It represents the product mindset behind Kritrim: start with a real need, make the experience approachable, and keep improving it with feedback from the people who use it.</p>
               <p>We also welcome customer projects. Some begin as a small automation; others need a complete application or a more considered software workflow. We want to understand the problem before deciding on the technology.</p>
             </div>
             <div>
