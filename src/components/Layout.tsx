@@ -15,18 +15,12 @@ export const PAGES = [
 export type PageId = (typeof PAGES)[number]['id'];
 
 function ThemeControl() {
-  // Hidden unless JavaScript runs (see site.css). Dark is the first-load theme.
+  // Hidden unless JavaScript runs (see site.css). The icon shows the theme a press switches to.
   return (
-    <div className="kw-seg theme-control" role="group" aria-label="Theme">
-      <button type="button" data-theme-choice="default-light" aria-pressed="false">
-        <Icon name="sun" />
-        Light
-      </button>
-      <button type="button" data-theme-choice="default-dark" aria-pressed="true">
-        <Icon name="moon" />
-        Dark
-      </button>
-    </div>
+    <button className="icon-button theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+      <Icon name="sun" className="icon-sun" />
+      <Icon name="moon" className="icon-moon" />
+    </button>
   );
 }
 
@@ -54,7 +48,7 @@ export function Header({ current }: { current: PageId }) {
         </nav>
         <div className="header-controls">
           <ThemeControl />
-          <button className="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+          <button className="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
             <Icon name="menu" className="icon-open" />
             <Icon name="x" className="icon-close" />
             <span className="sr-only">Menu</span>

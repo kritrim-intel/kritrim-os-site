@@ -29,16 +29,16 @@ export function initSite(): void {
     // Keep the default theme.
   }
 
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]');
-  const syncButtons = () => {
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(currentTheme() === b.dataset.themeChoice)));
+  const themeButton = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  const labelButton = () => {
+    const label = `Switch to ${currentTheme() === 'default-dark' ? 'light' : 'dark'} theme`;
+    themeButton?.setAttribute('aria-label', label);
+    themeButton?.setAttribute('title', label);
   };
-  syncButtons();
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => {
-      setTheme(button.dataset.themeChoice as Theme);
-      syncButtons();
-    });
+  labelButton();
+  themeButton?.addEventListener('click', () => {
+    setTheme(currentTheme() === 'default-dark' ? 'default-light' : 'default-dark');
+    labelButton();
   });
 
   const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
