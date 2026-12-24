@@ -121,6 +121,7 @@ main:focus { outline: none; }
 /* Coming-soon item: greyed text, not a link. */
 .soon { color: var(--text-muted); cursor: default; font-size: 13px; line-height: 18px; }
 .soon small { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+.kw-nav .soon { padding: var(--space-1) 0; border-bottom: 2px solid transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
