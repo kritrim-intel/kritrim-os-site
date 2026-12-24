@@ -1090,3 +1090,13 @@ ol {
     scroll-behavior: auto !important;
   }
 }
+
+/* Review build only: a banner above the page. Added by scripts/finish-build.mjs, never in production. */
+.review-banner {
+  padding: 8px 16px;
+  background: var(--surface-active);
+  color: var(--text);
+  border-bottom: 1px solid var(--border-strong);
+  font: 600 13px/18px "Montserrat", system-ui, sans-serif;
+  text-align: center;
+}
