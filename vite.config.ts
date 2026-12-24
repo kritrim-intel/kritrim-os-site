@@ -16,8 +16,6 @@ export default defineConfig({
         downloads: page('./downloads.html'),
         privacy: page('./privacy.html'),
         contact: page('./contact.html'),
-        account: page('./account.html'),
-        'dev-zone': page('./dev-zone.html'),
       },
     },
   },

@@ -1,21 +1,23 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import logo from '../assets/logo.svg';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { currentTheme, setTheme, type Theme } from '../lib/theme';
-import '../styles/styles.css';
+import { Icon } from './icons';
+
+// Paths are relative to the site root, so they work under the GitHub Pages base path.
+const BASE = import.meta.env.BASE_URL;
+
+export type PageId = 'index.html' | 'downloads.html' | 'about.html' | 'contact.html' | 'privacy.html';
 
 // Nav and footer share one source so every page stays in step.
-export const NAV_ITEMS = [
+const NAV_ITEMS: { label: string; href: PageId }[] = [
   { label: 'Home', href: 'index.html' },
   { label: 'Downloads', href: 'downloads.html' },
   { label: 'About', href: 'about.html' },
-] as const;
-
-export type PageHref = (typeof NAV_ITEMS)[number]['href'] | 'contact.html' | 'account.html' | 'dev-zone.html' | 'privacy.html';
+];
 
 function Brand() {
   return (
     <a className="brand" href="index.html" aria-label="Kritrim home">
-      <img src={logo} alt="" width={42} height={42} />
+      <img src={`${BASE}assets/logo/kritrim-essence.svg`} alt="" width={32} height={32} />
       <span className="brand-word">
         Kritrim<small>Private by design</small>
       </span>
@@ -23,60 +25,80 @@ function Brand() {
   );
 }
 
-function ThemeToggle({ theme, onToggle }: { theme: Theme; onToggle: () => void }) {
-  const label = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+// Light and Dark only. Hidden until the page has loaded in JavaScript.
+function ThemeControl({ theme, ready, onChoose }: { theme: Theme; ready: boolean; onChoose: (next: Theme) => void }) {
   return (
-    <button className="theme-toggle icon-button" type="button" aria-label={label} title={label} onClick={onToggle}>
-      <span className="theme-glyph" aria-hidden="true">{theme === 'light' ? '☾' : '☼'}</span>
-    </button>
+    <div className="theme-control" role="group" aria-label="Theme" hidden={!ready}>
+      <button type="button" className="theme-option" aria-pressed={theme === 'default-light'} onClick={() => onChoose('default-light')}>
+        <Icon name="sun" />
+        <span>Light</span>
+      </button>
+      <button type="button" className="theme-option" aria-pressed={theme === 'default-dark'} onClick={() => onChoose('default-dark')}>
+        <Icon name="moon" />
+        <span>Dark</span>
+      </button>
+    </div>
   );
 }
 
-export function Header({ current }: { current: PageHref }) {
-  const [theme, setThemeState] = useState<Theme>(currentTheme);
+export function Header({ current }: { current: PageId }) {
+  const [theme, setThemeState] = useState<Theme>('default-dark');
+  const [ready, setReady] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
-  const toggleTheme = () => {
-    const next: Theme = currentTheme() === 'light' ? 'dark' : 'light';
+  useEffect(() => {
+    setThemeState(currentTheme());
+    setReady(true);
+  }, []);
+
+  // Escape closes the menu and returns focus to its button.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
+  const choose = (next: Theme) => {
     setTheme(next);
     setThemeState(next);
   };
 
   return (
-    <header id="site-header" className="site-header">
-      <a className="skip-link" href="#main">Skip to content</a>
-      <div className="nav-wrap container">
+    <header className="site-header">
+      <a className="skip-link kw-skip" href="#main">Skip to content</a>
+      <div className="container header-row">
         <Brand />
-        <button
-          className="mobile-menu-toggle icon-button"
-          type="button"
-          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span />
-          <span />
-        </button>
-        <nav className={`main-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation" onClick={() => setMenuOpen(false)}>
+        <div className="header-tools">
+          <ThemeControl theme={theme} ready={ready} onChoose={choose} />
+          <button
+            ref={menuButton}
+            className="menu-toggle"
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="site-nav"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <Icon name={menuOpen ? 'x' : 'menu'} />
+            <span>Menu</span>
+          </button>
+        </div>
+        <nav id="site-nav" className={`site-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation" onClick={() => setMenuOpen(false)}>
           {NAV_ITEMS.map((item) => (
             <a key={item.href} href={item.href} aria-current={current === item.href ? 'page' : undefined}>
               {item.label}
             </a>
           ))}
-          <span className="nav-soon" aria-disabled="true" title="Discord community: coming soon">
-            Discord <small>soon</small>
-          </span>
           <a className="nav-contact" href="contact.html" aria-current={current === 'contact.html' ? 'page' : undefined}>
-            Let’s talk <span aria-hidden="true">↗</span>
+            Let’s talk <Icon name="arrow-up-right" className="inline-icon" />
           </a>
         </nav>
-        <div className="nav-tools">
-          <ThemeToggle theme={theme} onToggle={toggleTheme} />
-          <a className="nav-account" href="account.html" aria-current={current === 'account.html' ? 'page' : undefined}>
-            <span className="account-dot" />
-            <span>Sign in</span>
-          </a>
-        </div>
       </div>
     </header>
   );
@@ -84,7 +106,7 @@ export function Header({ current }: { current: PageHref }) {
 
 export function Footer() {
   return (
-    <footer id="site-footer" className="site-footer">
+    <footer className="site-footer">
       <div className="container footer-main">
         <div className="footer-brand-column">
           <Brand />
@@ -95,26 +117,23 @@ export function Footer() {
           <a href="index.html">Home</a>
           <a href="downloads.html">Downloads</a>
           <a href="about.html">About Kritrim</a>
-          <span className="nav-soon" aria-disabled="true">Discord <small>soon</small></span>
         </div>
         <div className="footer-links">
           <strong>Work with us</strong>
           <a href="contact.html">Contact</a>
-          <a href="contact.html#build">We will build for you</a>
-          <a href="account.html">Create an account</a>
         </div>
         <div className="footer-note">
-          <span className="eyebrow">A small idea can become a great tool.</span>
-          <h3>Let’s make it useful.</h3>
+          <span className="kw-overline">A small idea can become a great tool.</span>
+          <h2 className="footer-title">Let’s make it useful.</h2>
           <a className="text-link" href="contact.html">
-            Start a conversation <span>↗</span>
+            Start a conversation <Icon name="arrow-up-right" className="inline-icon" />
           </a>
         </div>
       </div>
       <div className="container footer-bottom">
         <span>© 2026 Kritrim Intelligence</span>
-        <span>
-          Built with curiosity <b>✳</b>
+        <span className="built-with">
+          Built with curiosity <Icon name="sparkles" className="inline-icon" />
         </span>
         <a href="privacy.html">Privacy notice</a>
       </div>
@@ -122,36 +141,13 @@ export function Footer() {
   );
 }
 
-// Reveal-on-scroll: content marked data-reveal gets is-visible when it enters the viewport.
-function useReveal() {
-  useEffect(() => {
-    const targets = document.querySelectorAll<HTMLElement>('[data-reveal]');
-    if (!('IntersectionObserver' in window)) {
-      targets.forEach((el) => el.classList.add('is-visible'));
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.13 },
-    );
-    targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-}
-
-export function Shell({ current, children }: { current: PageHref; children: ReactNode }) {
-  useReveal();
+export function Shell({ current, children }: { current: PageId; children: ReactNode }) {
   return (
     <>
       <Header current={current} />
-      <main id="main">{children}</main>
+      <main id="main" tabIndex={-1}>
+        {children}
+      </main>
       <Footer />
     </>
   );
