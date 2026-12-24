@@ -1,58 +1,81 @@
-import type { ReactNode } from 'react';
-import essence from '../../assets/logo/kritrim-essence.svg';
-import '../../assets/design/kritrim.css';
-import '../styles/site.css';
-import { Icon } from './icons';
+import { useEffect, useState, type ReactNode } from 'react';
+import logo from '../assets/logo.svg';
+import { currentTheme, setTheme, type Theme } from '../lib/theme';
+import '../styles/styles.css';
 
-// Nav and footer share one source so the four pages stay in step.
-export const PAGES = [
-  { label: 'Home', href: 'index.html', id: 'home' },
-  { label: 'Downloads', href: 'downloads.html', id: 'downloads' },
-  { label: 'Privacy', href: 'privacy.html', id: 'privacy' },
-  { label: 'About', href: 'about.html', id: 'about' },
+// Nav and footer share one source so every page stays in step.
+export const NAV_ITEMS = [
+  { label: 'Home', href: 'index.html' },
+  { label: 'Downloads', href: 'downloads.html' },
+  { label: 'About', href: 'about.html' },
 ] as const;
 
-export type PageId = (typeof PAGES)[number]['id'];
-
-function ThemeControl() {
-  // Hidden unless JavaScript runs (see site.css). The icon shows the theme a press switches to.
-  return (
-    <button className="icon-button theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
-      <Icon name="sun" className="icon-sun" />
-      <Icon name="moon" className="icon-moon" />
-    </button>
-  );
-}
+export type PageHref = (typeof NAV_ITEMS)[number]['href'] | 'contact.html' | 'account.html' | 'dev-zone.html' | 'privacy.html';
 
 function Brand() {
   return (
-    <a className="kw-brand" href="index.html" aria-label="Kritrim home">
-      <img src={essence} alt="" width={32} height={32} />
-      <span className="kw-brand__word">Kritrim</span>
+    <a className="brand" href="index.html" aria-label="Kritrim home">
+      <img src={logo} alt="" width={42} height={42} />
+      <span className="brand-word">
+        Kritrim<small>Private by design</small>
+      </span>
     </a>
   );
 }
 
-export function Header({ current }: { current: PageId }) {
+function ThemeToggle({ theme, onToggle }: { theme: Theme; onToggle: () => void }) {
+  const label = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
   return (
-    <header className="kw-header">
-      <div className="container header-row">
+    <button className="theme-toggle icon-button" type="button" aria-label={label} title={label} onClick={onToggle}>
+      <span className="theme-glyph" aria-hidden="true">{theme === 'light' ? '☾' : '☼'}</span>
+    </button>
+  );
+}
+
+export function Header({ current }: { current: PageHref }) {
+  const [theme, setThemeState] = useState<Theme>(currentTheme);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const toggleTheme = () => {
+    const next: Theme = currentTheme() === 'light' ? 'dark' : 'light';
+    setTheme(next);
+    setThemeState(next);
+  };
+
+  return (
+    <header id="site-header" className="site-header">
+      <a className="skip-link" href="#main">Skip to content</a>
+      <div className="nav-wrap container">
         <Brand />
-        <nav className="kw-nav" id="main-nav" aria-label="Main">
-          {PAGES.map((page) => (
-            <a key={page.id} href={page.href} aria-current={page.id === current ? 'page' : undefined}>
-              {page.label}
+        <button
+          className="mobile-menu-toggle icon-button"
+          type="button"
+          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+        </button>
+        <nav className={`main-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation" onClick={() => setMenuOpen(false)}>
+          {NAV_ITEMS.map((item) => (
+            <a key={item.href} href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+              {item.label}
             </a>
           ))}
-          <span className="soon" aria-disabled="true">Discord <small>soon</small></span>
+          <span className="nav-soon" aria-disabled="true" title="Discord community: coming soon">
+            Discord <small>soon</small>
+          </span>
+          <a className="nav-contact" href="contact.html" aria-current={current === 'contact.html' ? 'page' : undefined}>
+            Let’s talk <span aria-hidden="true">↗</span>
+          </a>
         </nav>
-        <div className="header-controls">
-          <ThemeControl />
-          <button className="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
-            <Icon name="menu" className="icon-open" />
-            <Icon name="x" className="icon-close" />
-            <span className="sr-only">Menu</span>
-          </button>
+        <div className="nav-tools">
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
+          <a className="nav-account" href="account.html" aria-current={current === 'account.html' ? 'page' : undefined}>
+            <span className="account-dot" />
+            <span>Sign in</span>
+          </a>
         </div>
       </div>
     </header>
@@ -61,33 +84,74 @@ export function Header({ current }: { current: PageId }) {
 
 export function Footer() {
   return (
-    <footer className="kw-footer">
-      <div className="container footer-grid">
-        <div>
+    <footer id="site-footer" className="site-footer">
+      <div className="container footer-main">
+        <div className="footer-brand-column">
           <Brand />
-          <p className="footer-maker">Kritrim by KILabs</p>
-          <p>Private by design.</p>
+          <p className="maker-line">Kritrim by KILabs</p>
         </div>
-        <nav aria-label="Footer">
-          {PAGES.map((page) => (
-            <a key={page.id} href={page.href}>{page.label}</a>
-          ))}
-          <span className="soon" aria-disabled="true">Discord <small>soon</small></span>
-        </nav>
+        <div className="footer-links">
+          <strong>Explore</strong>
+          <a href="index.html">Home</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="about.html">About Kritrim</a>
+          <span className="nav-soon" aria-disabled="true">Discord <small>soon</small></span>
+        </div>
+        <div className="footer-links">
+          <strong>Work with us</strong>
+          <a href="contact.html">Contact</a>
+          <a href="contact.html#build">We will build for you</a>
+          <a href="account.html">Create an account</a>
+        </div>
+        <div className="footer-note">
+          <span className="eyebrow">A small idea can become a great tool.</span>
+          <h3>Let’s make it useful.</h3>
+          <a className="text-link" href="contact.html">
+            Start a conversation <span>↗</span>
+          </a>
+        </div>
       </div>
-      <div className="container">
-        <p>© 2026 Kritrim</p>
+      <div className="container footer-bottom">
+        <span>© 2026 Kritrim Intelligence</span>
+        <span>
+          Built with curiosity <b>✳</b>
+        </span>
+        <a href="privacy.html">Privacy notice</a>
       </div>
     </footer>
   );
 }
 
-export function Shell({ current, children }: { current: PageId; children: ReactNode }) {
+// Reveal-on-scroll: content marked data-reveal gets is-visible when it enters the viewport.
+function useReveal() {
+  useEffect(() => {
+    const targets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.13 },
+    );
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+}
+
+export function Shell({ current, children }: { current: PageHref; children: ReactNode }) {
+  useReveal();
   return (
     <>
-      <a className="kw-skip" href="#main">Skip to content</a>
       <Header current={current} />
-      <main id="main" tabIndex={-1}>{children}</main>
+      <main id="main">{children}</main>
       <Footer />
     </>
   );

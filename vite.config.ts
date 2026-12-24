@@ -12,9 +12,12 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: page('./index.html'),
+        about: page('./about.html'),
         downloads: page('./downloads.html'),
         privacy: page('./privacy.html'),
-        about: page('./about.html'),
+        contact: page('./contact.html'),
+        account: page('./account.html'),
+        'dev-zone': page('./dev-zone.html'),
       },
     },
   },
