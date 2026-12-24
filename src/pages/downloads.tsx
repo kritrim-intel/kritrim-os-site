@@ -38,10 +38,6 @@ export default function Downloads() {
                     <Icon name="clock" className="inline-icon" />
                     Coming soon
                   </span>
-                  <button className="kw-btn kw-btn--secondary" type="button" disabled>
-                    <Icon name="copy" className="inline-icon" />
-                    Copy command
-                  </button>
                 </div>
               </article>
             ))}
@@ -49,7 +45,7 @@ export default function Downloads() {
           <div className="kw-note download-note" role="status">
             <Icon name="info" />
             <div>
-              <strong>Not available yet.</strong> The install commands are shown for reference and will become active when the first Kritrim OS release is published.
+              The install commands appear here with the first release.
             </div>
           </div>
         </div>

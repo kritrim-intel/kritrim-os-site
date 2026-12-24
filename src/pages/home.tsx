@@ -139,7 +139,7 @@ export default function Home() {
               A clearer way to work, <Accent>built around you.</Accent>
             </h2>
             <p className="section-copy">
-              Scroll through the story. As Ki’s capabilities come into view, its components come together — a small reminder that good software is made one thoughtful part at a time.
+              Five steps, in order.
             </p>
             <img className="signature-art" src={`${BASE}assets/logo/kritrim-signature.svg`} alt="" width={240} height={240} />
           </div>
