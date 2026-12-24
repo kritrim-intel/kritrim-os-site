@@ -1,18 +1,16 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c0a10">
-<meta name="description" content="Install Kritrim OS on Windows, macOS and Linux with one command.">
-<title>Downloads — Kritrim</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/styles.css">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('kritrim-theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script><script defer src="assets/app.js"></script>
-</head><body><header id="site-header" class="site-header"></header><main id="main">
-<section class="page-hero"><div class="container"><div class="breadcrumb"><span>Kritrim</span><span>/</span><span>Downloads</span></div><span class="eyebrow">Kritrim OS</span><h1 class="display-title">Install in one command.<br><span class="gradient-text">Pick your platform.</span></h1><p class="lead">Kritrim OS is a private-first local agent app. Installation commands go live with the first release.</p></div></section>
-<section class="section-pad"><div class="container">
-  <div class="download-intro"><div><span class="eyebrow">Command install</span><h2 class="section-title">Install Kritrim OS</h2></div><p>Run the command for your system in a terminal (macOS, Linux) or PowerShell (Windows). Commands unlock here when the first release is published.</p></div>
-  <div class="platform-grid">
-    <article class="platform-card is-unavailable" aria-disabled="true"><h3>macOS</h3><p>Apple Silicon and Intel</p><pre style="margin:14px 0 0;padding:12px;border-radius:10px;overflow:auto;opacity:.5;user-select:none"><code>curl -fsSL https://kritrim-intel.github.io/kritrim-os-site/install.sh | sh</code></pre><div class="platform-action"><span class="platform-action-label">Available with the first release</span><span class="platform-status">Terminal</span></div></article>
-    <article class="platform-card is-unavailable" aria-disabled="true"><h3>Linux</h3><p>x86_64 and ARM64</p><pre style="margin:14px 0 0;padding:12px;border-radius:10px;overflow:auto;opacity:.5;user-select:none"><code>curl -fsSL https://kritrim-intel.github.io/kritrim-os-site/install.sh | sh</code></pre><div class="platform-action"><span class="platform-action-label">Available with the first release</span><span class="platform-status">Terminal</span></div></article>
-    <article class="platform-card is-unavailable" aria-disabled="true"><h3>Windows</h3><p>Windows 10 and 11, x64</p><pre style="margin:14px 0 0;padding:12px;border-radius:10px;overflow:auto;opacity:.5;user-select:none"><code>irm https://kritrim-intel.github.io/kritrim-os-site/install.ps1 | iex</code></pre><div class="platform-action"><span class="platform-action-label">Available with the first release</span><span class="platform-status">PowerShell</span></div></article>
-  </div>
-  <div class="download-note" id="download-note" role="status"><span class="note-icon">ⓘ</span><div><strong>Not available yet.</strong> The install commands are shown for reference and will become active when the first Kritrim OS release is published.</div></div>
-</div></section>
-</main><footer id="site-footer" class="site-footer"></footer></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c0a10" />
+    <meta name="description" content="Install Kritrim OS on Windows, macOS and Linux with one command." />
+    <title>Downloads — Kritrim</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem('kritrim-theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/pages/downloads.tsx"></script>
+  </body>
+</html>
