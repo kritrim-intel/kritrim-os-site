@@ -5,31 +5,31 @@ export function PageHero({
   eyebrow,
   title,
   lead,
-  children,
 }: {
   crumb: string;
   eyebrow: string;
   title: ReactNode;
   lead: ReactNode;
-  children?: ReactNode;
 }) {
   return (
     <section className="page-hero">
       <div className="container">
         <div className="breadcrumb">
           <span>Kritrim</span>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <span>{crumb}</span>
         </div>
-        <span className="eyebrow">{eyebrow}</span>
-        <h1 className="display-title">{title}</h1>
-        <p className="lead">{lead}</p>
-        {children}
+        <span className="kw-overline">{eyebrow}</span>
+        <h1 className="kw-h1">{title}</h1>
+        <p className="kw-lead">{lead}</p>
       </div>
     </section>
   );
 }
 
-export function Gradient({ children }: { children: ReactNode }) {
-  return <span className="gradient-text">{children}</span>;
+// Purple text for emphasis. Uses the accent text token, never a fixed colour.
+export function Accent({ children }: { children: ReactNode }) {
+  return <span className="accent-text">{children}</span>;
 }
+
+export const BASE = import.meta.env.BASE_URL;

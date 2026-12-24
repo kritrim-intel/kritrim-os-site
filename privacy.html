@@ -1,16 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="default-dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0c0a10" />
     <meta name="description" content="Kritrim website privacy information — what account, contact, and community data this website stores." />
     <title>Privacy notice — Kritrim</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <script>try{document.documentElement.dataset.theme=localStorage.getItem('kritrim-theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/design/kritrim.css" />
+    <script>
+      // Marks JavaScript as on (the menu and theme controls need it), then applies the saved theme.
+      document.documentElement.classList.add('js');
+      try {
+        var saved = localStorage.getItem('kritrim-theme');
+        document.documentElement.dataset.theme = saved === 'default-light' || saved === 'light' ? 'default-light' : 'default-dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'default-dark';
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/pages/privacy.tsx"></script>
+    <script type="module" src="/src/entries/privacy.tsx"></script>
   </body>
 </html>

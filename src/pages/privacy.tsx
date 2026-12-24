@@ -1,5 +1,5 @@
-import { mountPage } from '../lib/mount';
 import { Shell } from '../components/Layout';
+import { Icon } from '../components/icons';
 import { PageHero } from '../components/parts';
 
 const SECTIONS = [
@@ -12,32 +12,35 @@ const SECTIONS = [
   { label: '07 / Security and your rights', title: 'Access and control', body: <>Passwords are stored as salted scrypt hashes, and session tokens are stored as hashes. The application adds baseline security headers. Production must use HTTPS, secure cookies, protected database backups, access controls, and appropriate operational safeguards; SQLite is not encrypted at rest by this template. Depending on the applicable law and circumstances, individuals may have rights to access, correct, erase, restrict, or object to processing, and to lodge a complaint with a supervisory authority. Publish a working contact route and confirm the applicable rights and lawful bases with qualified privacy counsel.</> },
 ];
 
-function PrivacyPage() {
+export default function Privacy() {
   return (
     <Shell current="privacy.html">
       <PageHero
         crumb="Privacy"
         eyebrow="Your information matters"
-        title={<>Privacy, made <span className="gradient-text">clear.</span></>}
+        title={<>Privacy, made <span className="accent-text">clear.</span></>}
         lead="This notice describes the information handled by the current Kritrim website template. It also identifies the business and policy details that must be completed before the public launch."
       />
-      <section className="section-pad">
-        <div className="container" style={{ maxWidth: 900 }}>
-          <div className="form-status info" style={{ margin: '0 0 34px' }}>
-            <strong>Launch requirement:</strong> The legal identity, registered address, privacy contact, lawful bases, and retention periods of the operating company have not been supplied. Complete and review these details before using this template as a public legal notice.
+      <section className="section">
+        <div className="container prose">
+          <div className="kw-note launch-note">
+            <Icon name="info" />
+            <div>
+              <strong>Launch requirement:</strong> The legal identity, registered address, privacy contact, lawful bases, and retention periods of the operating company have not been supplied. Complete and review these details before using this template as a public legal notice.
+            </div>
           </div>
           {SECTIONS.map((section) => (
-            <article key={section.label} style={{ marginBottom: 34 }}>
-              <span className="eyebrow">{section.label}</span>
-              <h2 className="section-title" style={{ fontSize: 27 }}>{section.title}</h2>
+            <article key={section.label} className="prose-block">
+              <span className="kw-overline">{section.label}</span>
+              <h2 className="prose-title">{section.title}</h2>
               <p className="section-copy">{section.body}</p>
             </article>
           ))}
-          <article>
-            <span className="eyebrow">08 / Questions or requests</span>
-            <h2 className="section-title" style={{ fontSize: 27 }}>Contact Kritrim</h2>
+          <article className="prose-block">
+            <span className="kw-overline">08 / Questions or requests</span>
+            <h2 className="prose-title">Contact Kritrim</h2>
             <p className="section-copy">
-              Use the <a className="text-link" href="contact.html">contact form ↗</a> to send a privacy-related request. The operator should add a dedicated privacy email address and confirm its identity and response process before public launch.
+              Use the <a className="text-link" href="contact.html">contact form <Icon name="arrow-up-right" className="inline-icon" /></a> to send a privacy-related request. The operator should add a dedicated privacy email address and confirm its identity and response process before public launch.
             </p>
           </article>
         </div>
@@ -45,5 +48,3 @@ function PrivacyPage() {
     </Shell>
   );
 }
-
-mountPage(<PrivacyPage />);
