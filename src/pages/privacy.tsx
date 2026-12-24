@@ -8,10 +8,11 @@ function PrivacyPage() {
         <div className="container">
           <h1 id="privacy-title" className="kw-h1">Privacy notice</h1>
           <div className="kw-privacy">
+            <p>Kritrim is made by KILabs.</p>
             <div>
               <h2>What stays on your machine</h2>
               <p>
-                Kritrim runs on your computer. Your conversations, the files you attach and the settings you choose are stored in your Kritrim home folder. They are not sent to us.
+                Kritrim runs on your computer. Your conversations, the files you attach and the settings you choose are stored in your Kritrim home folder. We do not receive them.
               </p>
             </div>
             <div>
@@ -21,9 +22,9 @@ function PrivacyPage() {
               </p>
             </div>
             <div>
-              <h2>Who is responsible</h2>
+              <h2>When the app connects</h2>
               <p>
-                Kritrim is made by KILabs. Contact for privacy questions: <span className="kw-todo">contact address to be added</span>.
+                The app connects to the model server you set up, and downloads a model only when you choose to. It has no analytics and sends no crash reports to us.
               </p>
             </div>
           </div>

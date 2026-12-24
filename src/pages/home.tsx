@@ -6,7 +6,7 @@ import { mount } from '../lib/mount';
 const FEATURES = [
   { title: 'Models run on your machine', body: 'Kritrim connects to models you install yourself. Your prompts are not sent to a server we run.' },
   { title: 'Conversations stay local', body: 'Chats and their history are kept in your Kritrim home folder, on your computer.' },
-  { title: 'No outside requests', body: 'The app makes no update checks or outside requests. Fonts and icons are bundled.' },
+  { title: 'No tracking', body: 'The app has no analytics or update checks. It downloads a model only when you choose to.' },
 ];
 
 function HomePage() {
