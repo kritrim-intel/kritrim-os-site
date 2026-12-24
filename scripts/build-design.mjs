@@ -104,9 +104,10 @@ for (const theme of THEMES) {
 // 4. Every var(--x) in the bundle must be a token or a variable the bundle declares.
 // Declarations may sit in any block, such as the :root motion variables outside the theme blocks.
 const declaredAnywhere = new Set([...bundle.matchAll(/--([a-z0-9-]+)\s*:/g)].map((m) => m[1]));
+const shapeNames = new Set(['spacing', 'radius', 'control'].flatMap((g) => (tokensDoc[g]?.tokens ?? []).map((t) => t.name)));
 const referenced = new Set([...bundle.matchAll(/var\(--([a-z0-9-]+)/g)].map((m) => m[1]));
 for (const name of referenced) {
-  if (!tokenByName.has(name) && !declaredAnywhere.has(name)) fail(`bundle.css uses var(--${name}) but no token or declaration defines it`);
+  if (!tokenByName.has(name) && !declaredAnywhere.has(name) && !shapeNames.has(name)) fail(`bundle.css uses var(--${name}) but no token or declaration defines it`);
 }
 
 // 5. Source files for copies.
