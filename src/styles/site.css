@@ -1,0 +1,130 @@
+/* Layout only. Colour, type, radius, spacing and components come from assets/design/kritrim.css.
+   No raw hex here: every colour is a design token. */
+
+body {
+  position: relative;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 15px/22px "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--accent-text); }
+img { display: block; max-width: 100%; height: auto; }
+main:focus { outline: none; }
+.icon { width: 20px; height: 20px; flex: none; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter-sm);
+}
+@media (min-width: 768px) {
+  .container { padding: 0 var(--page-gutter-md); }
+}
+
+.band { padding: var(--space-12) 0; }
+.section-title {
+  margin: 0 0 var(--space-8);
+  font: 700 32px/40px "Montserrat", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+.prose { max-width: 68ch; }
+
+/* Header: brand, navigation, controls. Nav wraps to its own row on small screens. */
+.kw-header > .header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.header-controls { display: flex; align-items: center; gap: var(--space-2); order: 2; }
+.kw-nav { order: 3; display: flex; flex-direction: column; gap: var(--space-3); width: 100%; padding-bottom: var(--space-2); }
+
+.theme-control { display: none; }
+.js .theme-control { display: inline-flex; }
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--control-h);
+  min-height: var(--control-h);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.menu-toggle:hover { background: var(--surface-hover); }
+.menu-toggle .icon-close { display: none; }
+.menu-toggle[aria-expanded="true"] .icon-close { display: block; }
+.menu-toggle[aria-expanded="true"] .icon-open { display: none; }
+
+@media (max-width: 767px) {
+  .js .menu-toggle { display: inline-flex; }
+  .js .kw-nav { display: none; }
+  .js .kw-nav.is-open { display: flex; }
+}
+
+@media (min-width: 768px) {
+  .kw-header > .header-row { flex-wrap: nowrap; }
+  .kw-nav { display: flex; flex-direction: row; gap: var(--space-5); width: auto; order: 2; padding-bottom: 0; }
+  .header-controls { order: 3; }
+  .menu-toggle { display: none; }
+}
+
+/* Hero and feature rows */
+.kw-hero__art { max-width: 300px; margin: var(--space-8) auto 0; }
+/* PROPOSED: stack the hero art below the text until 1024px, so the headline keeps a readable measure. */
+@media (min-width: 768px) {
+  .kw-hero { grid-template-columns: minmax(0, 1fr); }
+  .kw-hero__art { margin: var(--space-8) auto 0; }
+}
+@media (min-width: 1024px) {
+  .kw-hero { grid-template-columns: minmax(0, 1fr) 300px; }
+  .kw-hero__art { margin: 0 auto; }
+}
+.kw-features { list-style: none; margin: 0; padding: 0; }
+
+/* Downloads */
+.install-grid { display: grid; gap: var(--space-3); margin-top: var(--space-8); }
+@media (min-width: 768px) {
+  .install-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.install-card-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+
+/* Privacy and About */
+.kw-privacy, .kw-about { gap: var(--space-6); max-width: 68ch; margin-top: var(--space-8); }
+
+/* Footer */
+.kw-footer { margin-top: var(--space-12); }
+.footer-grid { display: grid; gap: var(--space-6); }
+.footer-grid nav { display: flex; flex-wrap: wrap; gap: var(--space-4); align-content: start; }
+.footer-maker { margin-top: var(--space-2); color: var(--text); font-weight: 500; }
+@media (min-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr auto; align-items: start; }
+}
+.kw-footer .container + .container p { margin-top: var(--space-4); }
+.kw-footer .kw-brand { color: var(--text); }
+
+/* Coming-soon item: greyed text, not a link. */
+.soon { color: var(--text-muted); cursor: default; font-size: 13px; line-height: 18px; }
+.soon small { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
+
+/* Download status: clock icon beside the label. */
+.kw-install__status { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text-muted); font-weight: 600; }
