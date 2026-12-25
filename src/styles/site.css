@@ -144,9 +144,19 @@ ol {
   left: 12px;
 }
 
-/* Header */
-.site-header {
-  border-bottom: 1px solid var(--border);
+/* Header: the bundle's sticky glass bar (.kw-bar). The row inside supplies the padding. */
+.site-header.kw-bar {
+  padding: 0;
+}
+
+/* Over the logo chapter the pressed theme button needs a void surface, in both themes. */
+.site-header.kw-bar.is-void {
+  --surface-active: var(--on-void-active);
+}
+
+/* Without JavaScript the menu is always open, so the header does not stick over the page. */
+html:not(.js) .site-header.kw-bar {
+  position: static;
 }
 
 .header-row {
@@ -316,14 +326,16 @@ ol {
   }
 }
 
-/* Hero: single column. The hero art stays under the copy until the 1440px layout. */
-.hero {
-  padding: 32px 0 48px;
+/* Home hero sits straight on the flow field: only full-strength text there, never muted. */
+.kw-hero--flow .kw-overline,
+.page-hero .kw-overline,
+.page-hero .kw-lead,
+.page-hero .breadcrumb {
+  color: var(--text);
 }
 
-.hero-grid {
-  display: grid;
-  gap: 32px;
+.kw-hero--flow .kw-btn--secondary {
+  background: var(--glass);
 }
 
 .hero-meta {
@@ -331,7 +343,7 @@ ol {
   flex-wrap: wrap;
   gap: 12px 20px;
   margin-top: 24px;
-  color: var(--text-muted);
+  color: var(--text);
   font: 500 13px/18px "Montserrat", system-ui, sans-serif;
 }
 
@@ -348,142 +360,10 @@ ol {
   background: var(--accent-text);
 }
 
-.hero-art {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  width: 100%;
-  max-width: 560px;
-  margin: 0 auto;
-}
-
-.hero-signature {
-  width: 200px;
-  height: 200px;
-}
-
-.hero-core {
-  width: 100%;
-  padding: 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  display: grid;
-  gap: 12px;
-}
-
-.ki-window-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.ki-window-brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font: 600 15px/22px "Montserrat", system-ui, sans-serif;
-}
-
-.ki-tag {
-  font: 500 10px/14px "Montserrat", system-ui, sans-serif;
-  letter-spacing: 0.08em;
-}
-
-.window-dots {
-  display: flex;
-  gap: 6px;
-}
-
-.window-dots i {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--radius-full);
-  background: var(--border-strong);
-}
-
-.ki-greeting small {
-  color: var(--text-muted);
-  font: 600 12px/16px "Montserrat", system-ui, sans-serif;
-  letter-spacing: 0.08em;
-}
-
-.ki-greeting h3 {
-  font: 600 20px/28px "Montserrat", system-ui, sans-serif;
-}
-
-.ki-message {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  padding: 12px;
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  font: 400 13px/18px "Montserrat", system-ui, sans-serif;
-  color: var(--text);
-}
-
-.ki-message.user {
-  background: var(--surface-hover);
-  margin-left: 32px;
-}
-
-.mini-star {
-  width: 16px;
-  height: 16px;
-  color: var(--accent-text);
-  margin-top: 1px;
-}
-
-.ki-input {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 8px 8px 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  color: var(--text-muted);
-  font: 400 13px/18px "Montserrat", system-ui, sans-serif;
-}
-
-.ki-send {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-sm);
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.ki-send .icon {
-  width: 16px;
-  height: 16px;
-}
-
-.hero-floating-tag {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  color: var(--text-muted);
-  font: 400 12px/16px "Montserrat", system-ui, sans-serif;
-}
-
-.hero-floating-tag strong {
-  display: block;
-  color: var(--text);
-  font: 600 12px/16px "Montserrat", system-ui, sans-serif;
-}
-
 /* Trust line: the platform logos were removed. Only the heading stays. */
 .trust-strip {
   padding: 24px 0;
+  background: var(--glass);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
@@ -607,73 +487,60 @@ ol {
   }
 }
 
-/* Signature block (replaces the scroll-driven assembly). Static; no motion. */
-.signature-layout {
-  display: grid;
-  gap: 32px;
-}
-
-.signature-art {
-  width: 200px;
-  height: 200px;
-  margin-top: 24px;
-}
-
-.step-list {
-  display: grid;
-  gap: 0;
-}
-
-.step-item {
-  display: grid;
-  gap: 8px;
-  padding: 16px 0;
-  border-top: 1px solid var(--border);
-}
-
-.step-item h3 {
-  font: 600 15px/22px "Montserrat", system-ui, sans-serif;
-}
-
-.step-item p {
-  color: var(--text-muted);
-  font: 400 15px/22px "Montserrat", system-ui, sans-serif;
-}
-
-.step-item .kw-overline {
-  margin: 0;
-}
-
+/* Step points inside the logo chapter. */
 .step-points {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-top: 12px;
 }
 
 .step-points li {
   padding: 4px 10px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--on-void-line);
   border-radius: var(--radius-full);
-  color: var(--text-muted);
+  color: var(--on-void-muted);
   font: 500 12px/16px "Montserrat", system-ui, sans-serif;
 }
 
-@media (min-width: 768px) {
-  .step-item {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    column-gap: 32px;
-    align-items: start;
-  }
+/* The chapter's static layout: no JavaScript, or reduced motion. The bundle pins it otherwise. */
+.kw-chapter:not(.is-live) {
+  height: auto;
+  padding: var(--space-16) 0;
+}
 
-  .step-item .kw-overline,
-  .step-item h3 {
-    grid-column: 1;
-  }
+.kw-chapter:not(.is-live) .kw-pin {
+  position: relative;
+  height: auto;
+  overflow: visible;
+}
 
-  .step-item p,
-  .step-points {
-    grid-column: 2;
-  }
+.kw-chapter:not(.is-live) .kw-pin canvas,
+.kw-chapter:not(.is-live) .kw-pour,
+.kw-chapter:not(.is-live) .kw-progress,
+.kw-chapter:not(.is-live) .kw-steps::before {
+  display: none;
+}
+
+.kw-chapter:not(.is-live) .kw-pin > img {
+  display: block;
+  position: static;
+  width: 200px;
+  margin: 0 auto 32px;
+  transform: none;
+}
+
+.kw-chapter:not(.is-live) .kw-steps {
+  position: static;
+  transform: none;
+  gap: 32px;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter-sm);
+}
+
+.kw-chapter:not(.is-live) .kw-step {
+  grid-area: auto;
 }
 
 /* Build call to action */
@@ -756,6 +623,10 @@ ol {
   border-radius: var(--radius-md);
   color: var(--text-muted);
   font: 400 13px/18px "Montserrat", system-ui, sans-serif;
+}
+
+.download-note {
+  background: var(--glass);
 }
 
 .kw-note strong {
@@ -1068,19 +939,7 @@ ol {
   }
 }
 
-@media (min-width: 1440px) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
-    align-items: center;
-    gap: 48px;
-  }
-
-  .hero-art {
-    margin: 0;
-  }
-}
-
-/* Motion: only on a person's action, and zero duration under reduced motion. */
+/* Motion: the scroll flow and a person's actions only. Zero duration under reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1093,10 +952,17 @@ ol {
 
 /* Review build only: a banner above the page. Added by scripts/finish-build.mjs, never in production. */
 .review-banner {
+  position: relative;
+  z-index: 6;
   padding: 8px 16px;
   background: var(--surface-active);
   color: var(--text);
   border-bottom: 1px solid var(--border-strong);
   font: 600 13px/18px "Montserrat", system-ui, sans-serif;
   text-align: center;
+}
+
+/* Header text over the glass is full strength: the void edge can sit behind the bar before it turns. */
+.site-header.kw-bar:not(.is-void) {
+  --text-muted: var(--text);
 }

@@ -14,7 +14,7 @@ export default function About() {
 
       <section className="section">
         <div className="container">
-          <div className="about-story">
+          <div className="about-story kw-glass">
             <div>
               <span className="kw-overline">Who we are</span>
               <h2 className="section-title">A software partner for the work in front of you.</h2>
@@ -44,7 +44,7 @@ export default function About() {
           </div>
 
           <div className="section-block">
-            <div className="center-heading">
+            <div className="center-heading kw-glass">
               <span className="kw-overline">What guides the work</span>
               <h2 className="section-title">
                 Useful by intention.

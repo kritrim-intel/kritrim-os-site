@@ -6,6 +6,8 @@
   "description": "Public website for Kritrim, built from the Kritrim Web design system.",
   "scripts": {
     "design": "node scripts/build-design.mjs",
+    "design:check": "node scripts/design-check.mjs",
+    "guard": "node scripts/leak-guard.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/prerender.mjs && node scripts/finish-build.mjs",
     "preview": "vite preview"

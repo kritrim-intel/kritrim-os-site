@@ -47,7 +47,7 @@ export default function Contact() {
       />
       <section className="section" id="build">
         <div className="container contact-layout">
-          <aside className="contact-aside">
+          <aside className="contact-aside kw-glass">
             <span className="kw-overline">Let’s make it useful</span>
             <h2 className="contact-title">Your challenge.<br /><Accent>Our next project.</Accent></h2>
             <p>Kritrim provides software support and builds practical software solutions. Share the outcome you want, what is getting in the way, and how we can reach you.</p>

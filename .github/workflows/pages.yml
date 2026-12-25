@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      review:
+        description: Deploy a review build (noindex and banner, placeholders allowed)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -23,8 +28,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - run: node scripts/leak-guard.mjs
       - run: npm ci
       - run: npm run build
+        env:
+          REVIEW: ${{ inputs.review && '1' || '0' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

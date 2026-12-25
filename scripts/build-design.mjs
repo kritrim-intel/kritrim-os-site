@@ -7,6 +7,8 @@
 //
 // Writes:
 //   public/assets/design/kritrim.css   tokens for both themes, then components/bundle.css
+//   public/assets/js/bundle.js  the scroll-flow script (byte copy)
+//   design.lock.json            design pin and hashes of inputs and outputs
 //   public/assets/fonts/               Montserrat 400, 500, 600, 700 (woff2) and OFL.txt
 //   public/assets/logo/                kritrim-essence.svg, kritrim-signature.svg (byte copies)
 //   public/favicon.svg          kritrim-app-icon.svg (byte copy)
@@ -15,12 +17,26 @@
 // drifts from tokens.json, or a source file is absent. No files are written on failure.
 
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const designDir = resolve(repoRoot, process.env.DESIGN_DIR ?? '../kritrim-design');
+// OUT_DIR lets design:check build into a temporary folder and compare; the default writes the repo.
+const outRoot = resolve(process.env.OUT_DIR ?? repoRoot);
+const writingRepo = !process.env.OUT_DIR;
+
+// Build only from a committed design checkout, never from a working tree with edits.
+const git = (args) => {
+  const r = spawnSync('git', ['-C', designDir, ...args], { encoding: 'utf8' });
+  return r.status === 0 ? r.stdout.trim() : null;
+};
+const designCommit = git(['rev-parse', 'HEAD']);
+if (designCommit === null) fail(`DESIGN_DIR is not a git checkout: ${designDir}`);
+if (git(['status', '--porcelain']) !== '') fail(`DESIGN_DIR has uncommitted changes; build from a committed release, not a working tree: ${designDir}`);
+const designTag = git(['describe', '--tags', '--exact-match']);
 
 const THEMES = ['default-dark', 'default-light'];
 const FONT_WEIGHTS = [400, 500, 600, 700];
@@ -33,7 +49,7 @@ function fail(message) {
 }
 
 function requireFile(path, label) {
-  if (!existsSync(path)) fail(`missing ${label}: ${path}. Set DESIGN_DIR to a checkout of kritrim-design at v0.0.5.`);
+  if (!existsSync(path)) fail(`missing ${label}: ${path}. Set DESIGN_DIR to a committed checkout of a kritrim-design release.`);
   return path;
 }
 
@@ -44,13 +60,31 @@ const bundle = readFileSync(bundlePath, 'utf8');
 const tokensDoc = JSON.parse(tokensRaw);
 
 // 1. Validate the token file.
-if (tokensDoc.version !== 2) fail(`tokens.json version must be 2, found ${tokensDoc.version}`);
+if (tokensDoc.version !== 3) fail(`tokens.json version must be 3, found ${tokensDoc.version}`);
 const themeIds = (tokensDoc.color?.themes ?? []).map((t) => t.id).sort();
 if (JSON.stringify(themeIds) !== JSON.stringify([...THEMES].sort())) {
   fail(`tokens.json must define exactly ${THEMES.join(' and ')}; found ${themeIds.join(', ') || 'none'}`);
 }
 const tokens = tokensDoc.color.tokens;
-const HEX = /^#[0-9a-f]{6}$/i;
+// A value may name another token as {name}. Resolve each reference to its hex value for that theme.
+const REF = /^\{([a-z0-9-]+)\}$/;
+const byName = new Map(tokens.map((t) => [t.name, t]));
+for (const token of tokens) {
+  for (const theme of THEMES) {
+    let value = token.value?.[theme];
+    const chain = [token.name];
+    while (typeof value === 'string' && REF.test(value)) {
+      const target = value.match(REF)[1];
+      if (chain.includes(target)) fail(`token reference cycle: ${[...chain, target].join(' -> ')}`);
+      chain.push(target);
+      const next = byName.get(target);
+      if (!next) fail(`token "${token.name}" refers to missing token "${target}"`);
+      value = next.value?.[theme];
+    }
+    if (token.value) token.value[theme] = value;
+  }
+}
+const HEX = /^#([0-9a-f]{6}|[0-9a-f]{8})$/i;
 const seen = new Set();
 for (const token of tokens) {
   if (!token.name || seen.has(token.name)) fail(`duplicate or unnamed token: ${token.name}`);
@@ -58,7 +92,7 @@ for (const token of tokens) {
   for (const theme of THEMES) {
     const value = token.value?.[theme];
     if (value === undefined) fail(`token "${token.name}" has no value for ${theme}`);
-    if (!HEX.test(value)) fail(`token "${token.name}" value for ${theme} is not #rrggbb: ${value}`);
+    if (!HEX.test(value)) fail(`token "${token.name}" value for ${theme} is not #rrggbb or #rrggbbaa: ${value}`);
   }
 }
 const uiTokens = tokens.filter((t) => !EXCLUDED_TOKEN.test(t.name)).sort((a, b) => a.name.localeCompare(b.name));
@@ -82,7 +116,7 @@ const declaredByTheme = Object.fromEntries(THEMES.map((t) => [t, declarations(th
 
 // 3. Required tokens: every colour the bundle declares, plus the PROPOSED accent-hover.
 // A token removed from tokens.json fails here, even though the bundle still declares it.
-const NOT_COLOUR = /^(shadow|radius|motion)/;
+const NOT_COLOUR = /^(shadow|radius|motion|flow-(strength|tail|rim)$|pour-h$|chapter-h$|glass-blur$)/;
 const required = new Set([
   ...[...declaredByTheme['default-dark'].keys()].filter((n) => !NOT_COLOUR.test(n)),
   'accent-hover',
@@ -105,7 +139,8 @@ for (const theme of THEMES) {
 // Declarations may sit in any block, such as the :root motion variables outside the theme blocks.
 const declaredAnywhere = new Set([...bundle.matchAll(/--([a-z0-9-]+)\s*:/g)].map((m) => m[1]));
 const shapeNames = new Set(['spacing', 'radius', 'control'].flatMap((g) => (tokensDoc[g]?.tokens ?? []).map((t) => t.name)));
-const referenced = new Set([...bundle.matchAll(/var\(--([a-z0-9-]+)/g)].map((m) => m[1]));
+// A variable with its own fallback (var(--x, 1)) needs no declaration.
+const referenced = new Set([...bundle.matchAll(/var\(--([a-z0-9-]+)([,)])/g)].filter((m) => m[2] === ')').map((m) => m[1]));
 for (const name of referenced) {
   if (!tokenByName.has(name) && !declaredAnywhere.has(name) && !shapeNames.has(name)) fail(`bundle.css uses var(--${name}) but no token or declaration defines it`);
 }
@@ -116,6 +151,7 @@ const licencePath = requireFile(join(designDir, 'fonts', 'OFL.txt'), 'fonts/OFL.
 const logoDir = join(designDir, 'brand', 'logo', 'master');
 const logoFiles = ['kritrim-essence.svg', 'kritrim-signature.svg'].map((f) => requireFile(join(logoDir, f), f));
 const faviconSource = requireFile(join(logoDir, 'kritrim-app-icon.svg'), 'kritrim-app-icon.svg');
+const scriptPath = requireFile(join(designDir, 'web', 'components', 'bundle.js'), 'web/components/bundle.js');
 
 // 5b. Shared shape and space tokens (same in both themes).
 const SHAPE_GROUPS = ['spacing', 'radius', 'control'];
@@ -154,13 +190,13 @@ const css = [
 
 // 7. Write outputs.
 const write = (rel, content) => {
-  const path = join(repoRoot, rel);
+  const path = join(outRoot, rel);
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, content);
   return rel;
 };
 const copy = (src, rel) => {
-  const path = join(repoRoot, rel);
+  const path = join(outRoot, rel);
   mkdirSync(dirname(path), { recursive: true });
   copyFileSync(src, path);
   return rel;
@@ -172,7 +208,30 @@ const written = [
   copy(licencePath, 'public/assets/fonts/OFL.txt'),
   ...logoFiles.map((f) => copy(f, `public/assets/logo/${f.split('/').pop()}`)),
   copy(faviconSource, 'public/favicon.svg'),
+  copy(scriptPath, 'public/assets/js/bundle.js'),
 ];
 
 console.log(`build-design: ${uiTokens.length} UI tokens per theme, ${referenced.size} variables referenced by bundle.css`);
 for (const rel of written) console.log(`  wrote ${rel}`);
+
+// 8. Lock file: the design pin, a hash of each source input and each generated file.
+// design:check rebuilds into a temporary folder and compares against this file.
+if (writingRepo) {
+  const sha = (path) => createHash('sha256').update(readFileSync(path)).digest('hex');
+  const sources = {
+    'web/tokens.json': sha(tokensPath),
+    'web/components/bundle.css': sha(bundlePath),
+    'web/components/bundle.js': sha(scriptPath),
+    'fonts/OFL.txt': sha(licencePath),
+    ...Object.fromEntries(FONT_WEIGHTS.map((w) => [`fonts/Montserrat-${w}.woff2`, sha(join(designDir, 'fonts', `Montserrat-${w}.woff2`))])),
+    ...Object.fromEntries(['kritrim-essence.svg', 'kritrim-signature.svg', 'kritrim-app-icon.svg'].map((f) => [`brand/logo/master/${f}`, sha(join(logoDir, f))])),
+  };
+  const outputs = Object.fromEntries(written.map((rel) => [rel, sha(join(outRoot, rel))]));
+  const lock = {
+    design: { repo: 'kritrim-intel/kritrim-design', tag: designTag, commit: designCommit },
+    sources,
+    outputs,
+  };
+  writeFileSync(join(repoRoot, 'design.lock.json'), JSON.stringify(lock, null, 2) + '\n');
+  console.log('  wrote design.lock.json');
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { currentTheme, setTheme, type Theme } from '../lib/theme';
 import { Icon } from './icons';
+import { useFlowField, type FlowMode } from './flow';
 
 // Paths are relative to the site root, so they work under the GitHub Pages base path.
 const BASE = import.meta.env.BASE_URL;
@@ -71,7 +72,7 @@ export function Header({ current }: { current: PageId }) {
   };
 
   return (
-    <header className="site-header">
+    <header className="site-header kw-bar">
       <a className="skip-link kw-skip" href="#main">Skip to content</a>
       <div className="container header-row">
         <Brand />
@@ -106,7 +107,7 @@ export function Header({ current }: { current: PageId }) {
 
 export function Footer() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer kw-over">
       <div className="container footer-main">
         <div className="footer-brand-column">
           <Brand />
@@ -141,11 +142,21 @@ export function Footer() {
   );
 }
 
+const FLOW: Record<PageId, FlowMode> = {
+  'index.html': 'journey',
+  'downloads.html': 'half',
+  'about.html': 'half',
+  'contact.html': 'still',
+  'privacy.html': 'still',
+};
+
 export function Shell({ current, children }: { current: PageId; children: ReactNode }) {
+  const field = useFlowField(FLOW[current]);
   return (
     <>
       <Header current={current} />
-      <main id="main" tabIndex={-1}>
+      <svg ref={field} className="kw-flow" aria-hidden="true" />
+      <main id="main" className="kw-over" tabIndex={-1}>
         {children}
       </main>
       <Footer />
