@@ -98,14 +98,6 @@ ol {
   }
 }
 
-/* Type: display sizes from the tokens. 40/44 below 768, 56/60 from 768, 64/68 from 1440. */
-@media (min-width: 1440px) {
-  .kw-h1 {
-    font-size: 64px;
-    line-height: 68px;
-  }
-}
-
 .kw-lead {
   max-width: 68ch;
   margin: 0 0 24px;
@@ -149,11 +141,6 @@ ol {
   padding: 0;
 }
 
-/* Over the logo chapter the pressed theme button needs a void surface, in both themes. */
-.site-header.kw-bar.is-void {
-  --surface-active: var(--on-void-active);
-}
-
 /* Without JavaScript the menu is always open, so the header does not stick over the page. */
 html:not(.js) .site-header.kw-bar {
   position: static;
@@ -195,44 +182,6 @@ html:not(.js) .site-header.kw-bar {
   gap: 8px;
   margin-left: auto;
   order: 1;
-}
-
-.theme-control {
-  display: inline-flex;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-}
-
-.theme-option {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: var(--control-h);
-  padding: 0 12px;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  font: 500 14px/20px "Montserrat", system-ui, sans-serif;
-  cursor: pointer;
-  transition: background-color var(--motion-duration-fast) var(--motion-ease-standard);
-}
-
-.theme-option + .theme-option {
-  border-left: 1px solid var(--border-strong);
-}
-
-.theme-option:hover {
-  background: var(--surface-hover);
-}
-
-.theme-option[aria-pressed="true"] {
-  background: var(--surface-active);
-}
-
-.theme-option .icon {
-  width: 16px;
-  height: 16px;
 }
 
 /* Menu: a disclosure button under 768px. Shown only when JavaScript runs. */
@@ -474,7 +423,6 @@ html:not(.js) .site-header.kw-bar {
 @media (min-width: 768px) {
   .feature-grid,
   .values-grid,
-  .platform-grid,
   .values-pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -965,4 +913,63 @@ html:not(.js) .site-header.kw-bar {
 /* Header text over the glass is full strength: the void edge can sit behind the bar before it turns. */
 .site-header.kw-bar:not(.is-void) {
   --text-muted: var(--text);
+}
+
+/* Keep the curved edges of the logo chapter clear of copy: 22vh above it, 32vh below. */
+.js #ki-build {
+  padding-bottom: 22vh;
+}
+
+.js .kw-chapter + .section {
+  padding-top: 32vh;
+}
+
+/* Services are glass cards; install cards are glass rows. */
+.feature-card {
+  background: var(--glass);
+  border-radius: var(--radius-card);
+}
+
+.platform-card {
+  background: var(--glass);
+  border-radius: var(--radius-card);
+}
+
+.site-footer {
+  background: var(--glass);
+}
+
+/* Home section headings use the large display size; a page's closing headline is larger still. */
+.section-title.kw-h2 {
+  margin: 0 0 16px;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.12;
+}
+
+.build-title {
+  font-size: clamp(34px, 6vw, 68px);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.hero-tagline {
+  margin-top: 24px;
+  color: var(--text);
+  font: 600 15px/22px "Montserrat", system-ui, sans-serif;
+}
+
+/* The logo tilts while dragged. Vertical swipes still scroll the page. */
+.kw-chapter.is-live .kw-pin canvas {
+  cursor: grab;
+}
+
+/* Mobile menu fades in. */
+@media (max-width: 767px) {
+  .js .site-nav.is-open {
+    animation: menu-in var(--motion-duration-panel) var(--motion-ease-entrance);
+  }
+}
+
+@keyframes menu-in {
+  from { opacity: 0; }
 }

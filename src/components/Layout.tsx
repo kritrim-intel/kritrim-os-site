@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { currentTheme, setTheme, type Theme } from '../lib/theme';
 import { Icon } from './icons';
-import { useFlowField, type FlowMode } from './flow';
+import { useBackground } from './flow';
 
 // Paths are relative to the site root, so they work under the GitHub Pages base path.
 const BASE = import.meta.env.BASE_URL;
@@ -15,30 +15,26 @@ const NAV_ITEMS: { label: string; href: PageId }[] = [
   { label: 'About', href: 'about.html' },
 ];
 
-function Brand() {
+// The tagline belongs to the hero, not the header. The footer keeps it.
+function Brand({ tagline = false }: { tagline?: boolean }) {
   return (
     <a className="brand" href="index.html" aria-label="Kritrim home">
       <img src={`${BASE}assets/logo/kritrim-essence.svg`} alt="" width={32} height={32} />
       <span className="brand-word">
-        Kritrim<small>Private by design</small>
+        Kritrim{tagline && <small>Private by design</small>}
       </span>
     </a>
   );
 }
 
-// Light and Dark only. Hidden until the page has loaded in JavaScript.
+// One icon button. The icon is the theme you will get. Hidden until JavaScript runs.
 function ThemeControl({ theme, ready, onChoose }: { theme: Theme; ready: boolean; onChoose: (next: Theme) => void }) {
+  const next: Theme = theme === 'default-dark' ? 'default-light' : 'default-dark';
+  const label = next === 'default-light' ? 'Switch to light theme' : 'Switch to dark theme';
   return (
-    <div className="theme-control" role="group" aria-label="Theme" hidden={!ready}>
-      <button type="button" className="theme-option" aria-pressed={theme === 'default-light'} onClick={() => onChoose('default-light')}>
-        <Icon name="sun" />
-        <span>Light</span>
-      </button>
-      <button type="button" className="theme-option" aria-pressed={theme === 'default-dark'} onClick={() => onChoose('default-dark')}>
-        <Icon name="moon" />
-        <span>Dark</span>
-      </button>
-    </div>
+    <button type="button" className="kw-theme" aria-label={label} title={label} hidden={!ready} onClick={() => onChoose(next)}>
+      <Icon name={next === 'default-light' ? 'sun' : 'moon'} />
+    </button>
   );
 }
 
@@ -107,10 +103,10 @@ export function Header({ current }: { current: PageId }) {
 
 export function Footer() {
   return (
-    <footer className="site-footer kw-over">
+    <footer className="site-footer kw-over" data-glass>
       <div className="container footer-main">
         <div className="footer-brand-column">
-          <Brand />
+          <Brand tagline />
           <p className="maker-line">Kritrim by KILabs</p>
         </div>
         <div className="footer-links">
@@ -142,20 +138,13 @@ export function Footer() {
   );
 }
 
-const FLOW: Record<PageId, FlowMode> = {
-  'index.html': 'journey',
-  'downloads.html': 'half',
-  'about.html': 'half',
-  'contact.html': 'still',
-  'privacy.html': 'still',
-};
-
 export function Shell({ current, children }: { current: PageId; children: ReactNode }) {
-  const field = useFlowField(FLOW[current]);
+  const { field, dust } = useBackground();
   return (
     <>
       <Header current={current} />
       <svg ref={field} className="kw-flow" aria-hidden="true" />
+      <canvas ref={dust} className="kw-particles" aria-hidden="true" />
       <main id="main" className="kw-over" tabIndex={-1}>
         {children}
       </main>

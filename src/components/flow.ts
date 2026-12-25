@@ -3,7 +3,7 @@
 import { useEffect, useRef, type RefObject } from 'react';
 
 type LivingLogo = {
-  st: { p: number; t: number; live: number; flame: number; off: [number, number]; scale: number };
+  st: { p: number; t: number; live: number; flame: number; tilt: [number, number]; off: [number, number]; scale: number };
   draw: () => void;
 };
 
@@ -11,6 +11,7 @@ declare global {
   interface Window {
     KritrimWeb?: {
       flowField: (svg: SVGSVGElement) => (u: number) => void;
+      particles: (canvas: HTMLCanvasElement) => (y: number) => void;
       pour: (path: SVGPathElement, x: number, into: boolean) => void;
       stepStyle: (p: number, i: number) => { opacity: string; transform: string };
       livingLogo: (canvas: HTMLCanvasElement) => LivingLogo | null;
@@ -18,10 +19,7 @@ declare global {
   }
 }
 
-// journey: u 0 to 3 across Home. half: u 0 to 1.5. still: fixed at u 0.4.
-export type FlowMode = 'journey' | 'half' | 'still';
-
-const STILL_U = 0.4;
+const REDUCED_MOTION_U = 0.4;
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -51,12 +49,12 @@ function onChange(frame: () => void): () => void {
   };
 }
 
-// Position on the journey. On Home, 1 is where the logo chapter begins and 2 where it ends.
-function journey(mode: FlowMode): number {
-  if (mode === 'still' || reducedMotion().matches) return STILL_U;
+// Position on the journey, u 0 to 3 from top to foot on every page.
+// On Home, 1 is where the logo chapter begins and 2 where it ends.
+function journey(): number {
+  if (reducedMotion().matches) return REDUCED_MOTION_U;
   const y = window.scrollY;
   const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  if (mode === 'half') return 1.5 * clamp(y / max);
   const chapter = document.querySelector('.kw-chapter');
   if (!chapter) return 3 * clamp(y / max);
   const rect = chapter.getBoundingClientRect();
@@ -67,15 +65,39 @@ function journey(mode: FlowMode): number {
   return 2 + clamp((y - end) / Math.max(1, max - end));
 }
 
-export function useFlowField(mode: FlowMode): RefObject<SVGSVGElement | null> {
-  const ref = useRef<SVGSVGElement>(null);
+// Glass cards rise into place as they enter the screen, later columns a little behind.
+// The position decides, not the clock. One column has no stagger, so cards never overlap.
+function rise() {
+  const still = reducedMotion().matches;
+  const view = window.innerHeight;
+  const cards = [...document.querySelectorAll<HTMLElement>('.feature-card')];
+  const first = cards[0]?.offsetLeft ?? 0;
+  cards.forEach((card) => {
+    const grid = card.parentElement!;
+    const top = grid.getBoundingClientRect().top + card.offsetTop - grid.offsetTop;
+    const column = Math.round((card.offsetLeft - first) / Math.max(1, card.offsetWidth));
+    const left = 1 - clamp((view - top - column * 40) / (view * 0.35));
+    card.style.transform = still || !left ? '' : `translateY(${(left * 76).toFixed(1)}px)`;
+  });
+}
+
+// The background of every page: the flow field and the particles, drawn in the same frame.
+export function useBackground(): { field: RefObject<SVGSVGElement | null>; dust: RefObject<HTMLCanvasElement | null> } {
+  const field = useRef<SVGSVGElement>(null);
+  const dust = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    const svg = ref.current;
+    const svg = field.current;
+    const canvas = dust.current;
     const kit = window.KritrimWeb;
-    if (!svg || !kit) return;
+    if (!svg || !canvas || !kit) return;
     const draw = kit.flowField(svg);
+    const particles = kit.particles(canvas);
     return onChange(() => {
-      draw(journey(mode));
+      draw(journey());
+      rise();
+      // Particles follow the scroll position and stay still under reduced motion.
+      // They are drawn after the cards move, so they fade behind where each card now is.
+      particles(reducedMotion().matches ? 0 : window.scrollY);
       // The header turns void while the logo chapter is behind it.
       const header = document.querySelector('.site-header');
       const chapter = document.querySelector('.kw-chapter')?.getBoundingClientRect();
@@ -84,8 +106,8 @@ export function useFlowField(mode: FlowMode): RefObject<SVGSVGElement | null> {
         header.classList.toggle('is-void', !!chapter && chapter.top <= edge && chapter.bottom >= edge);
       }
     });
-  }, [mode]);
-  return ref;
+  }, []);
+  return { field, dust };
 }
 
 // The logo chapter pins and builds only with the script loaded and motion allowed.
@@ -103,7 +125,57 @@ export function useLogoChapter(): RefObject<HTMLElement | null> {
     let logo: LivingLogo | null = null;
     let tried = false;
 
-    return onChange(() => {
+    let raf = 0;
+    let last = 0;
+    let moved = 0;
+    let p = -1;
+    let drag: { x: number; y: number } | null = null;
+    const tilt: [number, number] = [0, 0];
+
+    const frame = (now: number) => {
+      raf = 0;
+      if (!logo) return;
+      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+      last = now;
+      const scrolling = now - moved < 150;
+      const ease = (value: number, to: number) => value + (to - value) * (1 - Math.exp(-dt * (to > value ? 6 : 1.7)));
+      const view = window.innerHeight;
+      const wide = window.innerWidth >= 768;
+      const st = logo.st;
+      st.p = Math.max(0, p);
+      st.live = ease(st.live, scrolling ? 0.8 : 0);
+      st.flame = ease(st.flame, scrolling ? (st.p > 0.75 ? 0.9 : 0.35) : 0);
+      st.t += dt;
+      if (!scrolling && st.live < 0.006) st.live = st.flame = 0;
+      if (!drag) { tilt[0] = ease(tilt[0], 0); tilt[1] = ease(tilt[1], 0); }
+      if (Math.abs(tilt[0]) < 0.004 && Math.abs(tilt[1]) < 0.004) tilt[0] = tilt[1] = 0;
+      st.tilt = tilt;
+      st.off = wide ? [-0.46, 0] : [0, 0.34];
+      // Smaller on near-square screens, so the mark is not cut off beside the copy.
+      st.scale = !wide ? 0.92 : window.innerWidth < view * 1.2 ? 0.66 : 0.8;
+      logo.draw();
+      // Run only while something is still moving.
+      if (scrolling || drag || st.live || tilt[0] || tilt[1]) wake();
+    };
+    const wake = () => {
+      if (logo && !raf) raf = requestAnimationFrame(frame);
+    };
+    const start = () => { last = performance.now(); wake(); };
+
+    const down = (event: PointerEvent) => { drag = { x: event.clientX, y: event.clientY }; start(); };
+    const move = (event: PointerEvent) => {
+      if (!drag) return;
+      tilt[0] = Math.max(-0.6, Math.min(0.6, (event.clientX - drag.x) / 260));
+      tilt[1] = Math.max(-0.4, Math.min(0.4, (event.clientY - drag.y) / 320));
+      start();
+    };
+    const up = () => { drag = null; start(); };
+    canvas.addEventListener('pointerdown', down);
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+
+    const stop = onChange(() => {
       const live = !reducedMotion().matches;
       chapter.classList.toggle('is-live', live);
       if (!live) {
@@ -117,24 +189,24 @@ export function useLogoChapter(): RefObject<HTMLElement | null> {
       }
       const rect = chapter.getBoundingClientRect();
       const view = window.innerHeight;
-      const p = clamp(-rect.top / Math.max(1, rect.height - view));
+      const next = clamp(-rect.top / Math.max(1, rect.height - view));
+      if (p >= 0 && next !== p) moved = performance.now();
+      p = next;
       pin.style.setProperty('--p', String(p));
       steps.forEach((step, i) => Object.assign(step.style, kit.stepStyle(p, i)));
       if (paths[0]) kit.pour(paths[0], clamp(1 - rect.top / view), true);
       if (paths[1]) kit.pour(paths[1], clamp(1 - rect.bottom / view), false);
-      if (!logo || rect.bottom < 0 || rect.top > view) return;
-      // The wave and aura pass through in the last quarter, then the mark settles.
-      const surge = Math.sin(Math.PI * clamp((p - 0.75) / 0.25));
-      const wide = window.innerWidth >= 768;
-      logo.st.p = p;
-      logo.st.t = p * 12;
-      logo.st.live = surge;
-      logo.st.flame = surge;
-      logo.st.off = wide ? [-0.46, 0] : [0, 0.34];
-      // Smaller on near-square screens, so the mark is not cut off beside the copy.
-      logo.st.scale = !wide ? 0.92 : window.innerWidth < view * 1.2 ? 0.66 : 0.8;
-      logo.draw();
+      if (rect.bottom >= 0 && rect.top <= view) start();
     });
+
+    return () => {
+      stop();
+      cancelAnimationFrame(raf);
+      canvas.removeEventListener('pointerdown', down);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+    };
   }, []);
   return ref;
 }

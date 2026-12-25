@@ -116,7 +116,7 @@ const declaredByTheme = Object.fromEntries(THEMES.map((t) => [t, declarations(th
 
 // 3. Required tokens: every colour the bundle declares, plus the PROPOSED accent-hover.
 // A token removed from tokens.json fails here, even though the bundle still declares it.
-const NOT_COLOUR = /^(shadow|radius|motion|flow-(strength|tail|rim)$|pour-h$|chapter-h$|glass-blur$)/;
+const NOT_COLOUR = /^(shadow|radius|motion|flow-(strength|tail|rim)$|particle-(strength|glass)$|pour-h$|chapter-h$|glass-blur$)/;
 const required = new Set([
   ...[...declaredByTheme['default-dark'].keys()].filter((n) => !NOT_COLOUR.test(n)),
   'accent-hover',

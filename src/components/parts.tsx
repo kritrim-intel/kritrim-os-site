@@ -14,7 +14,7 @@ export function PageHero({
   return (
     <section className="page-hero">
       <div className="container">
-        <div className="breadcrumb">
+        <div className="breadcrumb" data-bare>
           <span>Kritrim</span>
           <span aria-hidden="true">/</span>
           <span>{crumb}</span>

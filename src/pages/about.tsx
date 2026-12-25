@@ -29,12 +29,12 @@ export default function About() {
                 <cite>Kritrim / Our promise</cite>
               </div>
               <div className="values-pair">
-                <div className="value-card">
+                <div className="value-card" data-glass>
                   <span className="value-no">01</span>
                   <h3>Listen first</h3>
                   <p>Understand the need before proposing a solution.</p>
                 </div>
-                <div className="value-card">
+                <div className="value-card" data-glass>
                   <span className="value-no">02</span>
                   <h3>Make it clear</h3>
                   <p>Keep decisions and communication understandable.</p>
@@ -54,17 +54,17 @@ export default function About() {
               <p className="section-copy">We want every project to have a clear purpose, a sensible path forward, and a result people can actually use.</p>
             </div>
             <div className="values-grid">
-              <article className="value-card">
+              <article className="value-card" data-glass>
                 <span className="value-no">01 / PURPOSE</span>
                 <h3>Start with the problem</h3>
                 <p>We focus on the user need, not on adding features for their own sake.</p>
               </article>
-              <article className="value-card">
+              <article className="value-card" data-glass>
                 <span className="value-no">02 / CRAFT</span>
                 <h3>Build with care</h3>
                 <p>Good structure, usability, and maintainability matter as much as the first impression.</p>
               </article>
-              <article className="value-card">
+              <article className="value-card" data-glass>
                 <span className="value-no">03 / COMMUNITY</span>
                 <h3>Improve together</h3>
                 <p>Customer feedback and community ideas help shape what we work on next.</p>
@@ -76,7 +76,7 @@ export default function About() {
 
       <section className="section section-compact">
         <div className="container">
-          <div className="build-panel">
+          <div className="build-panel" data-glass>
             <div>
               <span className="kw-overline">A project starts here</span>
               <h2 className="build-title">Bring us the idea. We’ll help shape the solution.</h2>
