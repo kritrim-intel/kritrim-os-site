@@ -5,8 +5,8 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
-      review:
-        description: Deploy a review build (noindex and banner, placeholders allowed)
+      release:
+        description: Release deploy (search engines allowed, no banner, placeholder text fails the build)
         type: boolean
         default: false
 
@@ -30,9 +30,11 @@ jobs:
           cache: npm
       - run: node scripts/leak-guard.mjs
       - run: npm ci
+      # Until release, every push to main is a review build: noindex and banner.
       - run: npm run build
         env:
-          REVIEW: ${{ inputs.review && '1' || '0' }}
+          REVIEW: ${{ inputs.release && '0' || '1' }}
+          RELEASE: ${{ inputs.release && '1' || '0' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

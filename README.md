@@ -35,4 +35,4 @@ Flow for a design change:
 
 Never commit design source here (`tokens.json`, `design-system.json`, `manifest.json`, component source, `REBUILD.md`, `flow.md`, guides). CI (`scripts/leak-guard.mjs`) checks that the committed output matches the lock and that no forbidden source file is present.
 
-The review deploy is a build with `REVIEW=1`. It adds `noindex` and a review banner. The production build fails if `noindex` is present, and warns about placeholder text. Build with `RELEASE=1` for a release: it also fails on placeholder text, such as the privacy page marker.
+Until release, every push to `main` deploys a review build (`REVIEW=1`): it adds `noindex` and a review banner. To release, run the Pages workflow by hand with **release** ticked. That builds with `RELEASE=1`: no `noindex` or banner, and the build fails on placeholder text, such as the privacy page marker. A later push to `main` deploys a review build again, so change the workflow at release time.
