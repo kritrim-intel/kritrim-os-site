@@ -3,7 +3,7 @@
 // Run locally by the maintainer. The output is committed; CI does not run this script,
 // because the design source lives in a private repository.
 //
-//   DESIGN_DIR=../kritrim-os/docs/design node scripts/build-design.mjs
+//   DESIGN_DIR=../kritrim-design node scripts/build-design.mjs
 //
 // Writes:
 //   public/assets/design/kritrim.css   tokens for both themes, then components/bundle.css
@@ -20,7 +20,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const designDir = resolve(repoRoot, process.env.DESIGN_DIR ?? '../kritrim-os/docs/design');
+const designDir = resolve(repoRoot, process.env.DESIGN_DIR ?? '../kritrim-design');
 
 const THEMES = ['default-dark', 'default-light'];
 const FONT_WEIGHTS = [400, 500, 600, 700];
@@ -33,7 +33,7 @@ function fail(message) {
 }
 
 function requireFile(path, label) {
-  if (!existsSync(path)) fail(`missing ${label}: ${path}. Set DESIGN_DIR to the kritrim-os docs/design folder.`);
+  if (!existsSync(path)) fail(`missing ${label}: ${path}. Set DESIGN_DIR to a checkout of kritrim-design at v0.0.5.`);
   return path;
 }
 

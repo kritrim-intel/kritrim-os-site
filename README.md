@@ -9,8 +9,8 @@ This repository holds the landing page, the install instructions, and the instal
 The site is a Vite and React app. The design layer (tokens, fonts, logo, stylesheet) is generated from the Kritrim Web design system and committed under `public/assets/`.
 
 ```bash
-# Regenerate the design layer (needs the kritrim-os checkout beside this repo)
-DESIGN_DIR=../kritrim-os/docs/design npm run design
+# Regenerate the design layer (needs a kritrim-design checkout at v0.0.5 beside this repo)
+DESIGN_DIR=../kritrim-design npm run design
 
 # Type check, build, and write each page's markup into dist/ (readable without JavaScript)
 npm run build
