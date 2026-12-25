@@ -84,9 +84,10 @@ export default function Home() {
               <a className="kw-btn" href="downloads.html">
                 Explore Kritrim <Icon name="arrow-up-right" className="inline-icon" />
               </a>
-              <a className="kw-btn kw-btn--secondary" href="contact.html">Tell us what you need</a>
+              <a className="kw-btn kw-btn--secondary" href="contact.html" data-glass>Tell us what you need</a>
             </div>
-            <div className="hero-meta">
+            <p className="hero-tagline" data-bare>Private by design</p>
+            <div className="hero-meta" data-bare>
               <span><i /> Software support</span>
               <span><i /> AI products</span>
               <span><i /> Custom solutions</span>
@@ -95,7 +96,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="trust-strip" aria-label="Product ecosystem">
+      <section className="trust-strip" aria-label="Product ecosystem" data-glass>
         <div className="container">
           <div className="trust-label">Made to work across your world</div>
         </div>
@@ -105,7 +106,7 @@ export default function Home() {
         <div className="container">
           <div className="center-heading kw-glass">
             <span className="kw-overline">A practical technology partner</span>
-            <h2 className="section-title">
+            <h2 className="section-title kw-h2">
               From everyday support to <Accent>what comes next.</Accent>
             </h2>
             <p className="section-copy">
@@ -114,7 +115,7 @@ export default function Home() {
           </div>
           <div className="feature-grid">
             {FEATURES.map((feature) => (
-              <article key={feature.title} className="feature-card">
+              <article key={feature.title} className="feature-card" data-glass>
                 <div className="feature-icon">
                   <Icon name={feature.icon} />
                 </div>
@@ -130,11 +131,11 @@ export default function Home() {
         <div className="container">
           <div className="center-heading kw-glass">
             <span className="kw-overline">Meet Kritrim, piece by piece</span>
-            <h2 className="section-title">
+            <h2 className="section-title kw-h2">
               A clearer way to work, <Accent>built around you.</Accent>
             </h2>
             <p className="section-copy">
-              Five steps, in order.
+              Four steps, in order.
             </p>
           </div>
         </div>
@@ -144,7 +145,7 @@ export default function Home() {
 
       <section className="section section-compact">
         <div className="container">
-          <div className="build-panel">
+          <div className="build-panel" data-glass>
             <div>
               <span className="kw-overline">Your idea is the next component</span>
               <h2 className="build-title">Have a problem worth solving?</h2>

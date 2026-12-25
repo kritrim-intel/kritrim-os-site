@@ -1,13 +1,13 @@
 {
   "design": {
     "repo": "kritrim-intel/kritrim-design",
-    "tag": "v0.0.6",
-    "commit": "6002c7fd35eeb9d97a40b6743c17fee1aeaffb81"
+    "tag": "v0.0.7",
+    "commit": "d95d35ae141e05b8246a5cf6ce8228889c3dafbd"
   },
   "sources": {
-    "web/tokens.json": "3423c7e9a386c2f56f8355d83e758318596519f41ce253631a0b2a0bb4909d2f",
-    "web/components/bundle.css": "b15bd3ac18431150e084b86a5bd94dab1a286e2bd23c8c28dbdff1177ffeac1f",
-    "web/components/bundle.js": "09fb770f3b66aa22775bab356d515f3d8c8444b0ce9a79f2c4ef65df0977d629",
+    "web/tokens.json": "90ddf8f88ae6ba01cde9a88b7ea411bf26cd9e6131051b24b66df99b7a6c6f93",
+    "web/components/bundle.css": "5914eca106ecd08e504b2b579127c16e98449f1b083b7411762c45ae91a4e843",
+    "web/components/bundle.js": "de478e28590805918fa0d0f61d09203c0a194ad9664f5ab2ff4c8083c9ccd745",
     "fonts/OFL.txt": "c728a3aba1e525cd21a459a13dcc23c89c1b04bbefc5f11a0e2b6b9b9ccb77ce",
     "fonts/Montserrat-400.woff2": "4b5816bbfc52587979139951355fe4048da02ce60e40cef8e4a1efb6cd396281",
     "fonts/Montserrat-500.woff2": "b52de70853ed4bac82f0c4cc5d6c7da8d588de61d97e8c30b99e40eefcde5a44",
@@ -18,7 +18,7 @@
     "brand/logo/master/kritrim-app-icon.svg": "52fc6737928a9281ce35dde9047199659a0282293f30e2ebfab541754ceb85ca"
   },
   "outputs": {
-    "public/assets/design/kritrim.css": "7ced1263d9c12b3e084c60de18e39aa35bed0e2621bca7988bd157044c958cc6",
+    "public/assets/design/kritrim.css": "50c79e69d62739a1318a9c907c5efe1a614bd816cc5ecdf0725ff0aa8261698c",
     "public/assets/fonts/Montserrat-400.woff2": "4b5816bbfc52587979139951355fe4048da02ce60e40cef8e4a1efb6cd396281",
     "public/assets/fonts/Montserrat-500.woff2": "b52de70853ed4bac82f0c4cc5d6c7da8d588de61d97e8c30b99e40eefcde5a44",
     "public/assets/fonts/Montserrat-600.woff2": "9f5f68f23573a4df9d5ce9fdd7c28154b326232e7dc31731a2a2deaa2ab6ca43",
@@ -27,6 +27,6 @@
     "public/assets/logo/kritrim-essence.svg": "74a004e4ea2ef93921df0c85946bd2f1158b9512adbf7951d2c25c08b608b70f",
     "public/assets/logo/kritrim-signature.svg": "cb83be047110cff91b14fdfdff4f6e5d3ff1c7b8dff8f6003be1fd1772bba29a",
     "public/favicon.svg": "52fc6737928a9281ce35dde9047199659a0282293f30e2ebfab541754ceb85ca",
-    "public/assets/js/bundle.js": "09fb770f3b66aa22775bab356d515f3d8c8444b0ce9a79f2c4ef65df0977d629"
+    "public/assets/js/bundle.js": "de478e28590805918fa0d0f61d09203c0a194ad9664f5ab2ff4c8083c9ccd745"
   }
 }

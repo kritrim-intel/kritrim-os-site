@@ -60,7 +60,7 @@ export default function Contact() {
               When you submit the form, your request is stored by the Kritrim website. With email delivery configured, we’ll receive the enquiry and send you an automatic confirmation.
             </p>
           </aside>
-          <div className="form-panel">
+          <div className="form-panel" data-glass>
             <h3>Tell us what you need</h3>
             <p>Fields marked with <span className="accent-text">*</span> are required.</p>
             <form id="contact-form" onSubmit={submit}>

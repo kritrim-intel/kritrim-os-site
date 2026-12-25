@@ -1,5 +1,5 @@
 /* Kritrim Web: scroll-flow behaviour. One classic script, no library, no network.
-   Assigns window.KritrimWeb = { flowField, pour, stepStyle, livingLogo }. Usage: flow.md. */
+   Assigns window.KritrimWeb = { flowField, particles, pour, stepStyle, livingLogo }. Usage: flow.md. */
 (function () {
 // Artwork from the Kritrim logo masters. profile: distance from the centre (274,268) to the Essence edge, 256 angles.
 const ART={
@@ -212,6 +212,39 @@ function flowField(svg) {
     });
   };
 }
+// Background particles for every page: the logo chapter's dust, carried across the site. Draws into a <canvas>
+// that sits above the void and below the content. Colours and strength come from the CSS tokens on that element.
+// They are clear of bare text, at particle-glass strength behind glass, and use the chapter's own colours over the void.
+const VOID_DUST = ['#40c5fe', '#5a4cff', '#be4df9', '#e458ec', '#f5cdb0'], SPOTS = {};
+const DUST_SEED = (() => { let n = 77; const r = () => (n = n * 16807 % 2147483647) / 2147483647; return Array.from({ length: 360 }, (_, i) => ({ x: r(), y: r(), d: r(), c: i % 5 })); })();
+function spot(colour) {
+  if (SPOTS[colour]) return SPOTS[colour];
+  const c = document.createElement('canvas'), x = c.getContext('2d'), v = rgb(colour).join(); c.width = c.height = 48;
+  const g = x.createRadialGradient(24, 24, 0, 24, 24, 24); g.addColorStop(0, `rgb(${v})`); g.addColorStop(.62, `rgb(${v})`); g.addColorStop(1, `rgba(${v},0)`);
+  x.fillStyle = g; x.fillRect(0, 0, 48, 48); return SPOTS[colour] = c;
+}
+function particles(canvas, options) {
+  const o = Object.assign({ root: document, text: '.kw-h1,.kw-h2,.kw-lead,.kw-overline,[data-bare]', glass: '.kw-glass,.kw-install,.kw-note,.kw-about,.kw-footer,[data-glass]', voids: '.kw-chapter' }, options);
+  const x = canvas.getContext('2d');
+  // y: the page's scroll position in px. Pass 0 to keep them still, as under reduced motion.
+  return function draw(y) {
+    const box = canvas.getBoundingClientRect(), W = canvas.clientWidth, H = canvas.clientHeight; if (!W || !H) return;
+    const r = Math.min(devicePixelRatio || 1, 2), w = Math.round(W * r), h = Math.round(H * r);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, W, H);
+    const cs = getComputedStyle(canvas), page = [1, 2, 3, 4, 5].map(i => cs.getPropertyValue('--particle-' + i).trim()), strength = +cs.getPropertyValue('--particle-strength'), behind = +cs.getPropertyValue('--particle-glass');
+    const rects = (sel, pad, skip) => [...o.root.querySelectorAll(sel)].filter(e => !skip || !e.closest(skip)).map(e => { const b = e.getBoundingClientRect(); return [b.left - box.left - pad, b.top - box.top - pad, b.right - box.left + pad, b.bottom - box.top + pad]; }).filter(b => b[3] > 0 && b[1] < H && b[2] > b[0]);
+    const text = rects(o.text, 8, o.glass + ',' + o.voids), glass = rects(o.glass, 0), voids = rects(o.voids, 0), inside = (list, X, Y) => list.some(b => X > b[0] && X < b[2] && Y > b[1] && Y < b[3]);
+    const count = Math.round(160 * clamp(W * H / 340000, .8, 2.2)), span = H + 24;
+    for (let i = 0; i < count; i++) {
+      const p = DUST_SEED[i], X = p.x * W + Math.sin(y * .0022 + p.d * 40) * 14, up = p.y * span - y * (.12 + p.d * .4), Y = ((up % span) + span) % span - 12, size = 3 + p.d * 7;
+      if (inside(text, X, Y)) continue;
+      const deep = inside(voids, X, Y);
+      x.globalAlpha = (deep ? .85 : strength) * (.42 + p.d * .58) * (inside(glass, X, Y) ? behind : 1);
+      x.drawImage(spot(deep ? VOID_DUST[p.c] : page[p.c]), X - size / 2, Y - size / 2, size, size);
+    }
+  };
+}
 // The curved edge between the page and void. path sits in viewBox "0 0 100 100"; x runs 0 to 1 as the edge crosses the screen.
 function pour(path, x, into) {
   const A = lerp(78, 18, x), B = lerp(10, 72, x);
@@ -222,5 +255,5 @@ function stepStyle(p, i) {
   const x = p * 4 - i, o = Math.min(i === 0 ? 1 : clamp((x + .04) / .16, 0, 1), i === 3 ? 1 : clamp((.98 - x) / .14, 0, 1));
   return { opacity: String(clamp(o, 0, 1)), transform: `translateY(${((.5 - clamp(x, 0, 1)) * 46).toFixed(1)}px)` };
 }
-window.KritrimWeb = { flowField, pour, stepStyle, livingLogo: KritrimLogo };
+window.KritrimWeb = { flowField, particles, pour, stepStyle, livingLogo: KritrimLogo };
 })();

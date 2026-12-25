@@ -26,7 +26,7 @@ export default function Privacy() {
           <div className="kw-note launch-note">
             <Icon name="info" />
             <div>
-              <strong>Contact details to be added before release.</strong>{' '}
+              <span className="kw-todo">Contact details to be added before release.</span>{' '}
               <strong>Launch requirement:</strong> The legal identity, registered address, privacy contact, lawful bases, and retention periods of the operating company have not been supplied. Complete and review these details before using this template as a public legal notice.
             </div>
           </div>
