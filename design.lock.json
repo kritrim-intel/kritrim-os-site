@@ -1,12 +1,12 @@
 {
   "design": {
     "repo": "kritrim-intel/kritrim-design",
-    "tag": "v0.0.7",
-    "commit": "d95d35ae141e05b8246a5cf6ce8228889c3dafbd"
+    "tag": "v0.0.8",
+    "commit": "9a16636e8033a12a800cbb10bcad9269356b723d"
   },
   "sources": {
     "web/tokens.json": "90ddf8f88ae6ba01cde9a88b7ea411bf26cd9e6131051b24b66df99b7a6c6f93",
-    "web/components/bundle.css": "5914eca106ecd08e504b2b579127c16e98449f1b083b7411762c45ae91a4e843",
+    "web/components/bundle.css": "8f418b0c2b32986ee8b560dcc0ab288df232fc480e82b217a7c66107286d4e4d",
     "web/components/bundle.js": "de478e28590805918fa0d0f61d09203c0a194ad9664f5ab2ff4c8083c9ccd745",
     "fonts/OFL.txt": "c728a3aba1e525cd21a459a13dcc23c89c1b04bbefc5f11a0e2b6b9b9ccb77ce",
     "fonts/Montserrat-400.woff2": "4b5816bbfc52587979139951355fe4048da02ce60e40cef8e4a1efb6cd396281",
@@ -18,7 +18,7 @@
     "brand/logo/master/kritrim-app-icon.svg": "52fc6737928a9281ce35dde9047199659a0282293f30e2ebfab541754ceb85ca"
   },
   "outputs": {
-    "public/assets/design/kritrim.css": "50c79e69d62739a1318a9c907c5efe1a614bd816cc5ecdf0725ff0aa8261698c",
+    "public/assets/design/kritrim.css": "7041a7f06c27af040d479757cd95d29da9c2cee4bb3597e6fda00fc32015c23f",
     "public/assets/fonts/Montserrat-400.woff2": "4b5816bbfc52587979139951355fe4048da02ce60e40cef8e4a1efb6cd396281",
     "public/assets/fonts/Montserrat-500.woff2": "b52de70853ed4bac82f0c4cc5d6c7da8d588de61d97e8c30b99e40eefcde5a44",
     "public/assets/fonts/Montserrat-600.woff2": "9f5f68f23573a4df9d5ce9fdd7c28154b326232e7dc31731a2a2deaa2ab6ca43",

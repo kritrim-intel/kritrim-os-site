@@ -76,14 +76,15 @@ export function Header({ current }: { current: PageId }) {
           <ThemeControl theme={theme} ready={ready} onChoose={choose} />
           <button
             ref={menuButton}
-            className="menu-toggle"
+            className="kw-theme menu-toggle"
             type="button"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            title={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="site-nav"
             onClick={() => setMenuOpen((open) => !open)}
           >
             <Icon name={menuOpen ? 'x' : 'menu'} />
-            <span>Menu</span>
           </button>
         </div>
         <nav id="site-nav" className={`site-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation" onClick={() => setMenuOpen(false)}>
