@@ -21,7 +21,7 @@ export default function Downloads() {
 
       <section className="section">
         <div className="container">
-          <div className="download-intro">
+          <div className="download-intro kw-glass">
             <div>
               <span className="kw-overline">Command install</span>
               <h2 className="section-title">Install Kritrim OS</h2>

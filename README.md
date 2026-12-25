@@ -9,8 +9,12 @@ This repository holds the landing page, the install instructions, and the instal
 The site is a Vite and React app. The design layer (tokens, fonts, logo, stylesheet) is generated from the Kritrim Web design system and committed under `public/assets/`.
 
 ```bash
-# Regenerate the design layer (needs a kritrim-design checkout at v0.0.5 beside this repo)
-DESIGN_DIR=../kritrim-design npm run design
+# Regenerate the design layer from a committed checkout of a kritrim-design release
+DESIGN_DIR=<path to the release checkout> npm run design
+DESIGN_DIR=<same path> npm run design:check
+
+# Leak guard (also runs in CI)
+npm run guard
 
 # Type check, build, and write each page's markup into dist/ (readable without JavaScript)
 npm run build
@@ -26,9 +30,9 @@ Flow for a design change:
 
 1. Edit and commit in `kritrim-design`, then tag a release (for example `v0.0.6`).
 2. Build the output from a checkout of that tag, not the working tree: `DESIGN_DIR=<path to the tag checkout> npm run design`.
-3. Check the output against `design.lock.json` (planned: `design:check`).
+3. Check it: `DESIGN_DIR=<same path> npm run design:check` rebuilds into a temporary folder and compares with `design.lock.json`.
 4. Commit the generated output and the updated lock in this repository.
 
-Never commit design source here (`tokens.json`, `design-system.json`, `manifest.json`, component source, `REBUILD.md`, `flow.md`, guides). Planned CI checks: the committed output matches the lock, and no forbidden source file is present.
+Never commit design source here (`tokens.json`, `design-system.json`, `manifest.json`, component source, `REBUILD.md`, `flow.md`, guides). CI (`scripts/leak-guard.mjs`) checks that the committed output matches the lock and that no forbidden source file is present.
 
-The review deploy is a build with `REVIEW=1`. It adds `noindex` and a review banner. The production build fails if `noindex` or placeholder text is present.
+The review deploy is a build with `REVIEW=1`. It adds `noindex` and a review banner. The production build fails if `noindex` is present, and warns about placeholder text. Build with `RELEASE=1` for a release: it also fails on placeholder text, such as the privacy page marker.

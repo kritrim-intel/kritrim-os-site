@@ -1,8 +1,9 @@
 import { Shell } from '../components/Layout';
+import { useLogoChapter } from '../components/flow';
 import { Icon, type IconName } from '../components/icons';
 import { Accent, BASE } from '../components/parts';
 
-// The static Signature block replaces the scroll-driven assembly. Step texts stay as static blocks.
+// The logo chapter shows these four steps as the living logo builds.
 const STEPS = [
   {
     title: 'Start with a conversation.',
@@ -39,11 +40,38 @@ const FEATURES: { title: string; body: string; icon: IconName }[] = [
   { title: 'Cross-platform thinking', body: 'Experiences planned for the devices and environments people actually use — desktop, web, and mobile.', icon: 'globe' },
 ];
 
+function LogoChapter() {
+  const chapter = useLogoChapter();
+  return (
+    <section ref={chapter} className="kw-chapter" aria-label="The Kritrim logo, step by step">
+      <svg className="kw-pour kw-pour--in" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path /></svg>
+      <div className="kw-pin">
+        <canvas role="img" aria-label="The Kritrim logo building itself" />
+        <img src={`${BASE}assets/logo/kritrim-signature.svg`} alt="The Kritrim logo" width={300} height={300} />
+        <div className="kw-steps">
+          {STEPS.map((step) => (
+            <div key={step.label} className="kw-step">
+              <span>{step.label}</span>
+              <h2 className="kw-h2">{step.title}</h2>
+              <p>{step.body}</p>
+              <ul className="step-points">
+                {step.points.map((point) => <li key={point}>{point}</li>)}
+              </ul>
+            </div>
+          ))}
+          <div className="kw-progress" />
+        </div>
+      </div>
+      <svg className="kw-pour kw-pour--out" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path /></svg>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <Shell current="index.html">
-      <section className="hero">
-        <div className="container hero-grid">
+      <section className="kw-hero--flow">
+        <div className="container">
           <div className="hero-copy">
             <span className="kw-overline">Independent software studio</span>
             <h1 className="kw-h1">
@@ -64,39 +92,6 @@ export default function Home() {
               <span><i /> Custom solutions</span>
             </div>
           </div>
-          <div className="hero-art" aria-label="Preview of the Kritrim AI chat interface">
-            <img className="hero-signature" src={`${BASE}assets/logo/kritrim-signature.svg`} alt="" width={300} height={300} />
-            <div className="hero-core">
-              <div className="ki-window-top">
-                <div className="ki-window-brand">
-                  Kritrim <span className="accent-text ki-tag">AI WORKSPACE</span>
-                </div>
-                <div className="window-dots"><i /><i /><i /></div>
-              </div>
-              <div className="ki-greeting">
-                <small>YOUR THINKING PARTNER</small>
-                <h3>Where should we begin?</h3>
-              </div>
-              <div className="ki-message">
-                <Icon name="sparkles" className="mini-star" />
-                <span>I can help you explore an idea, organise a project, or work through a difficult question.</span>
-              </div>
-              <div className="ki-message user">
-                <span>Help me turn a rough idea into a clear plan.</span>
-              </div>
-              <div className="ki-message">
-                <Icon name="sparkles" className="mini-star" />
-                <span>Absolutely. Let’s start with the outcome you want, then shape the steps around it.</span>
-              </div>
-              <div className="ki-input">
-                <span>Message Kritrim...</span>
-                <span className="ki-send"><Icon name="arrow-up" /></span>
-              </div>
-            </div>
-            <div className="hero-floating-tag tag-one"><strong>Kritrim / AI</strong>Conversation, clarified</div>
-            <div className="hero-floating-tag tag-two"><strong>Designed to adapt</strong>Ideas into action</div>
-            <div className="hero-floating-tag tag-three"><strong>Kritrim Studio</strong>Build • Support • Improve</div>
-          </div>
         </div>
       </section>
 
@@ -108,7 +103,7 @@ export default function Home() {
 
       <section className="section" id="what-we-do">
         <div className="container">
-          <div className="center-heading">
+          <div className="center-heading kw-glass">
             <span className="kw-overline">A practical technology partner</span>
             <h2 className="section-title">
               From everyday support to <Accent>what comes next.</Accent>
@@ -132,8 +127,8 @@ export default function Home() {
       </section>
 
       <section className="section" id="ki-build">
-        <div className="container signature-layout">
-          <div className="signature-heading">
+        <div className="container">
+          <div className="center-heading kw-glass">
             <span className="kw-overline">Meet Kritrim, piece by piece</span>
             <h2 className="section-title">
               A clearer way to work, <Accent>built around you.</Accent>
@@ -141,22 +136,11 @@ export default function Home() {
             <p className="section-copy">
               Five steps, in order.
             </p>
-            <img className="signature-art" src={`${BASE}assets/logo/kritrim-signature.svg`} alt="" width={240} height={240} />
           </div>
-          <ol className="step-list">
-            {STEPS.map((step) => (
-              <li key={step.label} className="step-item">
-                <span className="kw-overline">{step.label}</span>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-                <ul className="step-points">
-                  {step.points.map((point) => <li key={point}>{point}</li>)}
-                </ul>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
+
+      <LogoChapter />
 
       <section className="section section-compact">
         <div className="container">
