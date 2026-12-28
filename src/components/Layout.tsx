@@ -15,14 +15,14 @@ const NAV_ITEMS: { label: string; href: PageId }[] = [
   { label: 'About', href: 'about.html' },
 ];
 
-// The tagline belongs to the hero, not the header. The footer keeps it.
-function Brand({ tagline = false }: { tagline?: boolean }) {
+// The header mark. The still Signature is written as markup, so React leaves it alone when the
+// design script swaps in its canvases. It also shows before and without JavaScript.
+function Brand() {
+  const still = `<img src="${BASE}assets/logo/kritrim-signature.svg" alt="" width="40" height="40">`;
   return (
     <a className="brand" href="index.html" aria-label="Kritrim home">
-      <img src={`${BASE}assets/logo/kritrim-essence.svg`} alt="" width={32} height={32} />
-      <span className="brand-word">
-        Kritrim{tagline && <small>Private by design</small>}
-      </span>
+      <span className="kw-mark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: still }} />
+      <span className="brand-word">Kritrim</span>
     </a>
   );
 }
@@ -105,35 +105,10 @@ export function Header({ current }: { current: PageId }) {
 export function Footer() {
   return (
     <footer className="site-footer kw-over" data-glass>
-      <div className="container footer-main">
-        <div className="footer-brand-column">
-          <Brand tagline />
-          <p className="maker-line">Kritrim by KILabs</p>
-        </div>
-        <div className="footer-links">
-          <strong>Explore</strong>
-          <a href="index.html">Home</a>
-          <a href="downloads.html">Downloads</a>
-          <a href="about.html">About Kritrim</a>
-        </div>
-        <div className="footer-links">
-          <strong>Work with us</strong>
-          <a href="contact.html">Contact</a>
-        </div>
-        <div className="footer-note">
-          <span className="kw-overline">A small idea can become a great tool.</span>
-          <h2 className="footer-title">Let’s make it useful.</h2>
-          <a className="text-link" href="contact.html">
-            Start a conversation <Icon name="arrow-up-right" className="inline-icon" />
-          </a>
-        </div>
-      </div>
       <div className="container footer-bottom">
-        <span>© 2026 Kritrim Intelligence</span>
-        <span className="built-with">
-          Built with curiosity <Icon name="sparkles" className="inline-icon" />
-        </span>
-        <a href="privacy.html">Privacy notice</a>
+        <span>Kritrim by KILabs · © 2026 Kritrim Intelligence</span>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
       </div>
     </footer>
   );

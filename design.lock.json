@@ -1,13 +1,13 @@
 {
   "design": {
     "repo": "kritrim-intel/kritrim-design",
-    "tag": "v0.0.8",
-    "commit": "9a16636e8033a12a800cbb10bcad9269356b723d"
+    "tag": "v0.0.12",
+    "commit": "3faed8c2ed4137b2eef6b4fef9ec75d62ff6bbfb"
   },
   "sources": {
     "web/tokens.json": "90ddf8f88ae6ba01cde9a88b7ea411bf26cd9e6131051b24b66df99b7a6c6f93",
-    "web/components/bundle.css": "8f418b0c2b32986ee8b560dcc0ab288df232fc480e82b217a7c66107286d4e4d",
-    "web/components/bundle.js": "de478e28590805918fa0d0f61d09203c0a194ad9664f5ab2ff4c8083c9ccd745",
+    "web/components/bundle.css": "83087b274fbe9fca59fa69e7bbd0b01892bfb371caa2c5c656328dfc46e799b6",
+    "web/components/bundle.js": "889a5b874c2f4d6df0555d5d3df73dd7d209c7bf7876749048fd8070102d32e2",
     "fonts/OFL.txt": "c728a3aba1e525cd21a459a13dcc23c89c1b04bbefc5f11a0e2b6b9b9ccb77ce",
     "fonts/Montserrat-400.woff2": "4b5816bbfc52587979139951355fe4048da02ce60e40cef8e4a1efb6cd396281",
     "fonts/Montserrat-500.woff2": "b52de70853ed4bac82f0c4cc5d6c7da8d588de61d97e8c30b99e40eefcde5a44",
@@ -15,10 +15,12 @@
     "fonts/Montserrat-700.woff2": "a60b1ba9daa11468bf1b846e8515e51b97023f341f2962a9623b9d8aaa7904ad",
     "brand/logo/master/kritrim-essence.svg": "74a004e4ea2ef93921df0c85946bd2f1158b9512adbf7951d2c25c08b608b70f",
     "brand/logo/master/kritrim-signature.svg": "cb83be047110cff91b14fdfdff4f6e5d3ff1c7b8dff8f6003be1fd1772bba29a",
-    "brand/logo/master/kritrim-app-icon.svg": "52fc6737928a9281ce35dde9047199659a0282293f30e2ebfab541754ceb85ca"
+    "brand/logo/master/kritrim-app-icon.svg": "52fc6737928a9281ce35dde9047199659a0282293f30e2ebfab541754ceb85ca",
+    "web/content/memory.webp": "8c1526733ea73b8a6d4e1f757309fb3c86a122c9a0ccbc830245d404c85c7a50",
+    "web/content/memory-small.webp": "a0e28372eb40046442046163919378b13de096590c07d7ae731b036ab2f051a2"
   },
   "outputs": {
-    "public/assets/design/kritrim.css": "7041a7f06c27af040d479757cd95d29da9c2cee4bb3597e6fda00fc32015c23f",
+    "public/assets/design/kritrim.css": "f391e5b0d9bfeaa122b57cdfb8121389b6f40410df83a35983f3bf840ca445fc",
     "public/assets/fonts/Montserrat-400.woff2": "4b5816bbfc52587979139951355fe4048da02ce60e40cef8e4a1efb6cd396281",
     "public/assets/fonts/Montserrat-500.woff2": "b52de70853ed4bac82f0c4cc5d6c7da8d588de61d97e8c30b99e40eefcde5a44",
     "public/assets/fonts/Montserrat-600.woff2": "9f5f68f23573a4df9d5ce9fdd7c28154b326232e7dc31731a2a2deaa2ab6ca43",
@@ -27,6 +29,8 @@
     "public/assets/logo/kritrim-essence.svg": "74a004e4ea2ef93921df0c85946bd2f1158b9512adbf7951d2c25c08b608b70f",
     "public/assets/logo/kritrim-signature.svg": "cb83be047110cff91b14fdfdff4f6e5d3ff1c7b8dff8f6003be1fd1772bba29a",
     "public/favicon.svg": "52fc6737928a9281ce35dde9047199659a0282293f30e2ebfab541754ceb85ca",
-    "public/assets/js/bundle.js": "de478e28590805918fa0d0f61d09203c0a194ad9664f5ab2ff4c8083c9ccd745"
+    "public/assets/js/bundle.js": "889a5b874c2f4d6df0555d5d3df73dd7d209c7bf7876749048fd8070102d32e2",
+    "public/assets/content/memory.webp": "8c1526733ea73b8a6d4e1f757309fb3c86a122c9a0ccbc830245d404c85c7a50",
+    "public/assets/content/memory-small.webp": "a0e28372eb40046442046163919378b13de096590c07d7ae731b036ab2f051a2"
   }
 }

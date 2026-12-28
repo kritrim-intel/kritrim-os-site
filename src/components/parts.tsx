@@ -1,29 +1,38 @@
 import type { ReactNode } from 'react';
 
-export function PageHero({
-  crumb,
-  eyebrow,
-  title,
-  lead,
-}: {
-  crumb: string;
-  eyebrow: string;
-  title: ReactNode;
-  lead: ReactNode;
-}) {
+export function PageHero({ eyebrow, title, lead }: { eyebrow: string; title: ReactNode; lead?: ReactNode }) {
   return (
     <section className="page-hero">
       <div className="container">
-        <div className="breadcrumb" data-bare>
-          <span>Kritrim</span>
-          <span aria-hidden="true">/</span>
-          <span>{crumb}</span>
-        </div>
         <span className="kw-overline">{eyebrow}</span>
         <h1 className="kw-h1">{title}</h1>
-        <p className="kw-lead">{lead}</p>
+        {lead && <p className="kw-lead">{lead}</p>}
       </div>
     </section>
+  );
+}
+
+// A section's heading card: overline, headline, and optional text.
+export function Heading({ eyebrow, title, children }: { eyebrow: string; title: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="section-head kw-glass">
+      <span className="kw-overline">{eyebrow}</span>
+      <h2 className="section-title">{title}</h2>
+      {children}
+    </div>
+  );
+}
+
+export function Cards({ items, className = 'feature-card' }: { items: [string, string][]; className?: string }) {
+  return (
+    <div className="feature-grid">
+      {items.map(([title, body]) => (
+        <article key={title} className={className} data-glass>
+          <h3>{title}</h3>
+          <p>{body}</p>
+        </article>
+      ))}
+    </div>
   );
 }
 

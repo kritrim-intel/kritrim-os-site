@@ -1,91 +1,87 @@
 import { Shell } from '../components/Layout';
-import { Icon } from '../components/icons';
-import { Accent, PageHero } from '../components/parts';
+import { Accent, Cards, Heading, PageHero } from '../components/parts';
+
+const HISTORY = [
+  ['Winter 2024', 'We built Open Source Bot, a chat app that ran small models on an Android phone.'],
+  ['June 2025', 'We wrote down how to set it up, and tested it on two ordinary phones. It worked, but setup took eight steps.'],
+  ['2026', 'We started again as Kritrim, a desktop app with memory you can read and simpler setup.'],
+];
+
+const PEOPLE = [
+  { initials: 'WA', name: 'Wasiful Alam', role: 'Product, engineering and research' },
+  { initials: 'O', name: 'Orko', role: 'Co-founder, product development' },
+];
+
+const RULES: [string, string][] = [
+  ['You can see it', 'What Kritrim remembers is on a screen you can open, in words you can read.'],
+  ['You can undo it', 'You can correct or delete a memory. Turning memory off does not delete anything behind your back.'],
+  ['We say what is true today', 'Plans are marked as plans. If something does not work yet, we say so.'],
+];
 
 export default function About() {
   return (
     <Shell current="about.html">
       <PageHero
-        crumb="About us"
-        eyebrow="A little about our direction"
-        title={<>We make technology <Accent>more useful.</Accent></>}
-        lead="Kritrim exists to provide dependable software support and develop thoughtful digital solutions — from our own products to ideas we build together with customers."
+        eyebrow="About Kritrim"
+        title={<>We build AI that <Accent>people can control.</Accent></>}
+        lead="Kritrim is a personal AI assistant for your own computer. It is made by KILabs, the AI brand of Kritrim Intelligence, a small team of two."
       />
 
       <section className="section">
         <div className="container">
-          <div className="about-story kw-glass">
-            <div>
-              <span className="kw-overline">Who we are</span>
-              <h2 className="section-title">A software partner for the work in front of you.</h2>
-              <p>Kritrim is a software support and product-development brand built around a simple idea: technology should help people make progress. We work across application experiences, technical support, and custom software solutions — with an emphasis on clear communication and practical outcomes.</p>
-              <p><strong>Kritrim</strong> is an AI chat interface. It represents the product mindset behind Kritrim: start with a real need, make the experience approachable, and keep improving it with feedback from the people who use it.</p>
-              <p>We also welcome customer projects. Some begin as a small automation; others need a complete application or a more considered software workflow. We want to understand the problem before deciding on the technology.</p>
-            </div>
-            <div>
-              <div className="about-quote">
-                <span className="kw-overline">Our motto</span>
-                <blockquote>“We will build for you.”</blockquote>
-                <cite>Kritrim / Our promise</cite>
-              </div>
-              <div className="values-pair">
-                <div className="value-card" data-glass>
-                  <span className="value-no">01</span>
-                  <h3>Listen first</h3>
-                  <p>Understand the need before proposing a solution.</p>
-                </div>
-                <div className="value-card" data-glass>
-                  <span className="value-no">02</span>
-                  <h3>Make it clear</h3>
-                  <p>Keep decisions and communication understandable.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <Heading eyebrow="Why we make it" title={<>AI should work for people, <Accent>not the other way around.</Accent></>}>
+            <p className="section-copy">Online AI is useful. But with sensitive work or private questions, it is hard to check where your words go, and useful tools often sit behind a monthly fee.</p>
+            <p className="section-copy">We think your own computer is a good default. You decide which model answers, what is remembered and what is deleted.</p>
+          </Heading>
+        </div>
+      </section>
 
-          <div className="section-block">
-            <div className="center-heading kw-glass">
-              <span className="kw-overline">What guides the work</span>
-              <h2 className="section-title">
-                Useful by intention.
-                <br />
-                <Accent>Thoughtful in execution.</Accent>
-              </h2>
-              <p className="section-copy">We want every project to have a clear purpose, a sensible path forward, and a result people can actually use.</p>
-            </div>
-            <div className="values-grid">
-              <article className="value-card" data-glass>
-                <span className="value-no">01 / PURPOSE</span>
-                <h3>Start with the problem</h3>
-                <p>We focus on the user need, not on adding features for their own sake.</p>
+      <section className="section section-compact">
+        <div className="container">
+          <Heading eyebrow="How we got here" title={<>It started <Accent>on a phone.</Accent></>}>
+            <dl className="history">
+              {HISTORY.map(([when, what]) => (
+                <div key={when}>
+                  <dt>{when}</dt>
+                  <dd>{what}</dd>
+                </div>
+              ))}
+            </dl>
+          </Heading>
+        </div>
+      </section>
+
+      <section className="section section-compact">
+        <div className="container">
+          <Heading eyebrow="Who we are" title={<>Two builders, <Accent>one direction.</Accent></>} />
+          <div className="people">
+            {PEOPLE.map((person) => (
+              <article key={person.name} className="value-card" data-glass>
+                <span className="initials" aria-hidden="true">{person.initials}</span>
+                <h3>{person.name}</h3>
+                <p>{person.role}</p>
               </article>
-              <article className="value-card" data-glass>
-                <span className="value-no">02 / CRAFT</span>
-                <h3>Build with care</h3>
-                <p>Good structure, usability, and maintainability matter as much as the first impression.</p>
-              </article>
-              <article className="value-card" data-glass>
-                <span className="value-no">03 / COMMUNITY</span>
-                <h3>Improve together</h3>
-                <p>Customer feedback and community ideas help shape what we work on next.</p>
-              </article>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
       <section className="section section-compact">
         <div className="container">
-          <div className="build-panel" data-glass>
-            <div>
-              <span className="kw-overline">A project starts here</span>
-              <h2 className="build-title">Bring us the idea. We’ll help shape the solution.</h2>
-              <p>Tell us what you need and what success would look like.</p>
-            </div>
-            <a className="kw-btn" href="contact.html">
-              Contact Kritrim <Icon name="arrow-up-right" className="inline-icon" />
-            </a>
-          </div>
+          <Heading eyebrow="How we decide" title={<>Three rules <Accent>we hold ourselves to.</Accent></>} />
+          <Cards items={RULES} />
+        </div>
+      </section>
+
+      <section className="section section-compact">
+        <div className="container">
+          <Heading eyebrow="What comes next" title={<>Planned, <Accent>not promised.</Accent></>}>
+            <ul className="plain-list">
+              <li>A Windows version, first as a test version</li>
+              <li>A space for your own documents, so you can ask about them</li>
+            </ul>
+            <a className="kw-btn" href="contact.html">Talk to us</a>
+          </Heading>
         </div>
       </section>
     </Shell>

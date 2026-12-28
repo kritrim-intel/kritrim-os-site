@@ -12,6 +12,7 @@
 //   public/assets/fonts/               Montserrat 400, 500, 600, 700 (woff2) and OFL.txt
 //   public/assets/logo/                kritrim-essence.svg, kritrim-signature.svg (byte copies)
 //   public/favicon.svg          kritrim-app-icon.svg (byte copy)
+//   public/assets/content/             the approved page images (byte copies). The text is not copied.
 //
 // Fails with a non-zero exit if a token is missing, a value is malformed, the bundle
 // drifts from tokens.json, or a source file is absent. No files are written on failure.
@@ -153,6 +154,9 @@ const logoFiles = ['kritrim-essence.svg', 'kritrim-signature.svg'].map((f) => re
 const faviconSource = requireFile(join(logoDir, 'kritrim-app-icon.svg'), 'kritrim-app-icon.svg');
 const scriptPath = requireFile(join(designDir, 'web', 'components', 'bundle.js'), 'web/components/bundle.js');
 
+const IMAGES = ['memory.webp', 'memory-small.webp'];
+const imageFiles = IMAGES.map((f) => requireFile(join(designDir, 'web', 'content', f), `web/content/${f}`));
+
 // 5b. Shared shape and space tokens (same in both themes).
 const SHAPE_GROUPS = ['spacing', 'radius', 'control'];
 const shapeTokens = SHAPE_GROUPS.flatMap((group) => (tokensDoc[group]?.tokens ?? []).map((t) => ({ ...t, group })));
@@ -209,6 +213,7 @@ const written = [
   ...logoFiles.map((f) => copy(f, `public/assets/logo/${f.split('/').pop()}`)),
   copy(faviconSource, 'public/favicon.svg'),
   copy(scriptPath, 'public/assets/js/bundle.js'),
+  ...imageFiles.map((f) => copy(f, `public/assets/content/${f.split('/').pop()}`)),
 ];
 
 console.log(`build-design: ${uiTokens.length} UI tokens per theme, ${referenced.size} variables referenced by bundle.css`);
@@ -226,6 +231,7 @@ if (writingRepo) {
     ...Object.fromEntries(FONT_WEIGHTS.map((w) => [`fonts/Montserrat-${w}.woff2`, sha(join(designDir, 'fonts', `Montserrat-${w}.woff2`))])),
     ...Object.fromEntries(['kritrim-essence.svg', 'kritrim-signature.svg', 'kritrim-app-icon.svg'].map((f) => [`brand/logo/master/${f}`, sha(join(logoDir, f))])),
   };
+  for (const f of IMAGES) sources[`web/content/${f}`] = sha(join(designDir, 'web', 'content', f));
   const outputs = Object.fromEntries(written.map((rel) => [rel, sha(join(outRoot, rel))]));
   const lock = {
     design: { repo: 'kritrim-intel/kritrim-design', tag: designTag, commit: designCommit },

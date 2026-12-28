@@ -2,36 +2,28 @@ import { Shell } from '../components/Layout';
 import { Icon } from '../components/icons';
 import { Accent, PageHero } from '../components/parts';
 
-// Downloads stay disabled until the first release. No install command or URL is shown here.
+// Downloads stay closed until the first release. No install command or URL is shown here.
 const PLATFORMS = [
-  { name: 'macOS', detail: 'Apple Silicon and Intel' },
-  { name: 'Linux', detail: 'x86_64 and ARM64' },
-  { name: 'Windows', detail: 'Windows 10 and 11, x64' },
+  { name: 'Linux', detail: '64-bit Intel or AMD computers' },
+  { name: 'Mac', detail: 'Macs with Apple silicon, macOS 13.4 or later' },
+  { name: 'Windows', detail: 'Later, first as a test version' },
 ];
 
 export default function Downloads() {
   return (
     <Shell current="downloads.html">
       <PageHero
-        crumb="Downloads"
-        eyebrow="Kritrim OS"
-        title={<>Install in one command.<br /><Accent>Pick your platform.</Accent></>}
-        lead="Kritrim OS is a private-first local agent app. Installation commands go live with the first release."
+        eyebrow="Downloads"
+        title={<>Get Kritrim <Accent>for your computer.</Accent></>}
+        lead="The first public version is on its way. Downloads open here when it has been tested on each system."
       />
 
       <section className="section">
         <div className="container">
-          <div className="download-intro kw-glass">
-            <div>
-              <span className="kw-overline">Command install</span>
-              <h2 className="section-title">Install Kritrim OS</h2>
-            </div>
-            <p>Run the command for your system in a terminal (macOS, Linux) or PowerShell (Windows). Commands unlock here when the first release is published.</p>
-          </div>
           <div className="platform-grid">
             {PLATFORMS.map((platform) => (
-              <article key={platform.name} className="kw-install platform-card" aria-disabled="true">
-                <h3>{platform.name}</h3>
+              <article key={platform.name} className="kw-install platform-card">
+                <h2>{platform.name}</h2>
                 <p className="kw-install__req">{platform.detail}</p>
                 <div className="kw-install__row">
                   <span className="kw-install__status platform-status">
@@ -42,11 +34,13 @@ export default function Downloads() {
               </article>
             ))}
           </div>
-          <div className="kw-note download-note" role="status">
-            <Icon name="info" />
-            <div>
-              The install commands appear here with the first release.
-            </div>
+          <div className="section-head before-install kw-glass">
+            <h2 className="panel-title">Before you install</h2>
+            <ul className="plain-list">
+              <li><strong>Ollama.</strong> Kritrim needs this separate app to run models.</li>
+              <li><strong>Free disk space.</strong> Models are often several gigabytes each.</li>
+              <li><strong>Enough memory.</strong> Larger models need more. Tested examples will be listed here with the first version.</li>
+            </ul>
           </div>
         </div>
       </section>
