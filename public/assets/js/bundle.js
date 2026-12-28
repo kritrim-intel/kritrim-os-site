@@ -255,42 +255,49 @@ function stepStyle(p, i) {
   const x = p * 4 - i, o = Math.min(i === 0 ? 1 : clamp((x + .04) / .16, 0, 1), i === 3 ? 1 : clamp((.98 - x) / .14, 0, 1));
   return { opacity: String(clamp(o, 0, 1)), transform: `translateY(${((.5 - clamp(x, 0, 1)) * 46).toFixed(1)}px)` };
 }
-// The header mark: the app's thinking state with the reply mark's wave and a soft aurora around it (owner, 28 December 2026).
-// It builds from particles once per visit, thinks for a moment, then rests as the full Signature. wake() makes it think again:
-// call it on scroll. Hovering the brand link wakes it too. The still Signature inside the host shows until it is ready.
+// The living mark. On the site it is the hero mark: headerMark(host, { state: 'idle', active: true }) builds once, stays whole, and
+// its aurora keeps moving (owner, 28 December 2026). play(false) lets it rest, so give it a visible pause button. It stops drawing
+// off screen. The header mark is still and needs no script. Saved options, not in use: a moving header mark, headerMark(host), which
+// beats and rests, with wake() on scroll; and { state: 'thinking', loop: true }, which forms and dissolves.
 // A visit is the browser tab's session, so a site with several pages builds the mark on the first one only.
 let whole = false;
 try { whole = sessionStorage.getItem('kritrim-mark') === '1'; } catch (e) { /* storage blocked: build on each page */ }
-// Saved option, not used on the site: headerMark(host, { loop: true }) keeps forming and dissolving. Call loop(false) on the result to let it finish whole and rest.
 function headerMark(host, options) {
-  let looping = !!(options && options.loop);
+  const o = Object.assign({ state: 'heart', loop: false, hold: .75 }, options); let looping = o.loop, active = o.active, seen = true;
   const still = matchMedia('(prefers-reduced-motion: reduce)'), aura = document.createElement('canvas'), face = document.createElement('canvas'), body = document.createElement('canvas');
     const A = aura.getContext('2d'), F = face.getContext('2d'), B = body.getContext('2d');
   const ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
   const rad = th => ART.profile[(Math.round(th / 6.28319 * 256) % 256 + 256) % 256] / 540;
   const STOPS = ['#00b2fd', '#5a3cff', '#a80cf7', '#fb70ce', '#fdc291'], RUN = 1.4; // seconds of thinking after the build; the whole run ends inside 5 seconds
-  let n = 9; const rnd = () => (n = n * 16807 % 2147483647) / 2147483647;
-  const DUST = Array.from({ length: 74 }, () => { const th = rnd() * 6.283, r = rad(th) * Math.sqrt(rnd()) * .95; return { x: Math.cos(th) * r, y: -Math.sin(th) * r, f: rnd() * 6.283, d: .3 + rnd() * .2, s: rnd(), c: STOPS[Math.min(4, Math.floor((Math.cos(th) * r + .5) * 5))] }; });
-  const s = { b: whole ? 1 : 0, dir: 1, hold: 0, t: 0, live: whole ? 0 : 1, left: whole ? 0 : RUN, over: false }, img = {};
+  const big = host.clientWidth > 100; let n = 9; const rnd = () => (n = n * 16807 % 2147483647) / 2147483647;
+  const DUST = Array.from({ length: big ? 260 : 74 }, () => { const th = rnd() * 6.283, r = rad(th) * Math.sqrt(rnd()) * .95; return { x: Math.cos(th) * r, y: -Math.sin(th) * r, f: rnd() * 6.283, d: .3 + rnd() * .2, s: rnd(), c: STOPS[Math.min(4, Math.floor((Math.cos(th) * r + .5) * 5))] }; });
+  const s = { b: whole && !looping && !active ? 1 : 0, dir: 1, hold: 0, t: 0, live: whole && !looping && !active ? 0 : 1, left: whole && !looping && !active ? 0 : RUN, over: false }, img = {};
   let raf = 0, last = 0;
   const outline = (x, C, M, grow, wave, turn) => { x.beginPath(); for (let i = 0; i <= 72; i++) { const th = i / 72 * 6.28319, r = rad(th) * M * grow * (1 + wave * (.05 * Math.sin(th * 3 + s.t * 3.2 + turn) + .035 * Math.cos(th * 5 - s.t * 2.4))); x.lineTo(C + Math.cos(th) * r, C - Math.sin(th) * r); } };
   const paint = (x, C, M, turn) => { const c = Math.cos(turn) * M * .5, q = Math.sin(turn) * M * .5, g = x.createLinearGradient(C - c, C + q, C + c, C - q); STOPS.forEach((v, i) => g.addColorStop(i / 4, v)); return g; };
   function draw() {
-    const S = host.clientWidth, d = Math.min(devicePixelRatio || 1, 2), N = Math.round(S * 2 * d), M = S * d, C = N / 2; if (!S || !img.essence || !img.swarm) return;
-    for (const c of [aura, face]) if (c.width !== N) c.width = c.height = N;
+    const S = host.clientWidth, d = Math.min(devicePixelRatio || 1, big ? 1.5 : 2), N = Math.round(S * 2 * d), M = S * d, C = N / 2; if (!S || !img.essence || !img.swarm) return;
+    const Q = Math.min(N, 200); // the aurora is blurred anyway, so it is drawn small
+    if (face.width !== N) face.width = face.height = N; if (aura.width !== Q) aura.width = aura.height = Q;
     if (body.width !== Math.round(M)) body.width = body.height = Math.round(M);
     const k = ss(0, .5, s.b), form = ss(.34, .54, s.b), net = ss(.54, .86, s.b), on = form * (.55 + .45 * s.live), wave = .35 + .65 * s.live;
-    A.clearRect(0, 0, N, N); // aurora: three soft sheets that turn slowly; CSS blurs this layer
-    [[1.42, .5, .25], [1.28, .6, -.35], [1.16, .8, .5]].forEach(([g, a, v], i) => { outline(A, C, M, g, 1.5 * wave, i * 2.1); A.globalAlpha = a * on; A.fillStyle = paint(A, C, M, .5 + i + s.t * v); A.fill(); });
+    A.clearRect(0, 0, Q, Q); // aurora: three soft sheets that turn slowly; CSS blurs this layer
+    (big ? [[1.5, .5, .5], [1.34, .65, -.7], [1.2, .85, .9]] : [[1.42, .5, .25], [1.28, .6, -.35], [1.16, .8, .5]]).forEach(([g, a, v], i) => { outline(A, Q / 2, Q / 2, g, (big ? 2.6 : 1.5) * wave, i * 2.1); A.globalAlpha = a * on; A.fillStyle = paint(A, Q / 2, Q / 2, .5 + i + s.t * v); A.fill(); });
     F.clearRect(0, 0, N, N);
     outline(F, C, M, 1 + .1 * wave, wave, 9); F.globalAlpha = .55 * on; F.strokeStyle = paint(F, C, M, .5); F.lineWidth = Math.max(1, M * .018); F.stroke();
     if (form > 0) {
       B.globalCompositeOperation = 'source-over'; B.clearRect(0, 0, M, M); B.globalAlpha = form; B.drawImage(img.essence, 0, 0, M, M);
-      if (net > 0) { const pulse = 1 - .75 * s.live * (.5 + .5 * Math.cos(s.t * 6.28319 / 1.2)) * ss(.95, 1, s.b); B.save(); B.beginPath(); B.arc(M * .226, M * .537, M * .72 * net, 0, 7); B.clip(); B.globalAlpha = Math.min(1, net * 4) * pulse; B.drawImage(img.swarm, 0, 0, M, M); B.restore(); }
-      F.globalAlpha = 1; F.drawImage(body, C - M / 2, C - M / 2, M, M);
+      if (net > 0) { const pulse = o.state !== 'thinking' ? 1 : 1 - .75 * s.live * (.5 + .5 * Math.cos(s.t * 6.28319 / 1.2)) * ss(.95, 1, s.b); B.save(); B.beginPath(); B.arc(M * .226, M * .537, M * .72 * net, 0, 7); B.clip(); B.globalAlpha = Math.min(1, net * 4) * pulse; B.drawImage(img.swarm, 0, 0, M, M); B.restore(); }
+      const heart = o.state === 'heart' ? net : 0, Z = M * (1 + (o.state === 'thinking' ? 0 : net) * s.live * .0225 * (1 - Math.cos(s.t * 6.28319 / 4.5))), L = C - Z / 2;
+      F.globalAlpha = 1; F.drawImage(body, L, L, Z, Z);
+      if (heart > 0) { // the warm dot on the root node: kritrim-mark.css values
+        const beat = .5 + s.live * -.5 * Math.cos(s.t * 6.28319 / 1.6), R = Z * .075 * (.8 + .45 * beat), x = L + Z * .226, y = L + Z * .537, g = F.createRadialGradient(x, y, 0, x, y, R);
+        [[0, '#ffffff'], [.35, '#ffe0b8'], [.6, 'rgba(255,170,120,.6)'], [.75, 'rgba(255,140,120,0)']].forEach(v => g.addColorStop(...v));
+        F.globalAlpha = heart * (.75 + .25 * beat); F.fillStyle = g; F.beginPath(); F.arc(x, y, R, 0, 7); F.fill();
+      }
     }
     const fade = 1 - ss(.44, .58, s.b);
-    if (fade > 0) for (const p of DUST) { const e = ss(p.s * .3, p.s * .3 + .7, k), an = p.f + s.t * (.5 + p.s * .5) + e * 1.6, fx = Math.cos(an) * p.d, fy = Math.sin(an) * p.d; F.globalAlpha = fade * (.55 + .45 * e); F.fillStyle = p.c; F.beginPath(); F.arc(C + (fx + (p.x - fx) * e) * M, C + (fy + (p.y - fy) * e) * M, d * (.8 + .5 * p.s), 0, 7); F.fill(); }
+    if (fade > 0) for (const p of DUST) { const e = ss(p.s * .3, p.s * .3 + .7, k), an = p.f + s.t * (.5 + p.s * .5) + e * 1.6, fx = Math.cos(an) * p.d, fy = Math.sin(an) * p.d; F.globalAlpha = fade * (.55 + .45 * e); F.fillStyle = p.c; F.beginPath(); F.arc(C + (fx + (p.x - fx) * e) * M, C + (fy + (p.y - fy) * e) * M, d * (.8 + .5 * p.s) * (big ? 1 + p.s * 2 : 1), 0, 7); F.fill(); }
   }
   function frame(now) {
     raf = 0; const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
@@ -300,23 +307,24 @@ function headerMark(host, options) {
     s.t += dt * (.25 + .75 * s.live);
     if (looping) {
       s.left = RUN;
-      if (s.b === 1 && s.dir > 0) { s.hold += dt; if (s.hold > .75) { s.hold = 0; s.dir = -1; } }
+      if (s.b === 1 && s.dir > 0) { s.hold += dt; if (s.hold > o.hold) { s.hold = 0; s.dir = -1; } }
       else { s.b = Math.min(1, Math.max(0, s.b + dt * (s.dir > 0 ? 1 / 2.3 : -1 / .9))); if (s.b === 0) s.dir = 1; }
     } else { s.dir = 1; s.hold = 0; s.b = Math.min(1, s.b + dt / 2.3); if (s.b === 1 && !whole) { whole = true; try { sessionStorage.setItem('kritrim-mark', '1'); } catch (e) { /* storage blocked */ } } }
-    if (s.b === 1 && !s.over) s.left -= dt;
+    if (active) s.left = RUN; else if (s.b === 1 && !s.over) s.left -= dt;
     const to = s.left > 0 || s.b < 1 ? 1 : 0; s.live += (to - s.live) * (1 - Math.exp(-dt * (to ? 6 : 4)));
     if (!to && s.live < .01) s.live = 0;
-    draw(); if (s.live || s.b < 1) raf = requestAnimationFrame(frame);
+    draw(); if (seen && (s.live || s.b < 1)) raf = requestAnimationFrame(frame);
   }
-  const go = () => { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  const go = () => { if (!raf && seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   const wake = () => { s.left = RUN; go(); }, link = host.closest('a') || host;
   const enter = e => { if (e.pointerType === 'mouse') { s.over = true; wake(); } }, leave = () => { if (s.over) { s.over = false; wake(); } };
   link.addEventListener('pointerenter', enter); link.addEventListener('pointerleave', leave);
   document.addEventListener('visibilitychange', go); still.addEventListener('change', go);
   const RO = new ResizeObserver(go); RO.observe(host);
+  const IO = new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; go(); }); IO.observe(host);
   for (const [k, src] of [['essence', ART.essence], ['swarm', ART.swarm]]) { const i = new Image(); i.onload = () => { img[k] = i; if (img.essence && img.swarm) go(); }; i.src = src; }
-  const stop = () => { cancelAnimationFrame(raf); RO.disconnect(); link.removeEventListener('pointerenter', enter); link.removeEventListener('pointerleave', leave); document.removeEventListener('visibilitychange', go); still.removeEventListener('change', go); };
-  return { wake, stop, loop(on) { looping = on; wake(); } };
+  const stop = () => { cancelAnimationFrame(raf); RO.disconnect(); IO.disconnect(); link.removeEventListener('pointerenter', enter); link.removeEventListener('pointerleave', leave); document.removeEventListener('visibilitychange', go); still.removeEventListener('change', go); };
+  return { wake, stop, loop(on) { looping = on; wake(); }, play(on) { active = on; wake(); } };
 }
 window.KritrimWeb = { flowField, particles, pour, stepStyle, livingLogo: KritrimLogo, headerMark };
 })();

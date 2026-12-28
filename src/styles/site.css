@@ -168,11 +168,6 @@ html:not(.js) .site-header.kw-bar {
   letter-spacing: -0.01em;
 }
 
-/* Room for the header mark's aurora, which reaches past the 40px mark. */
-.brand .kw-mark {
-  margin-left: 4px;
-}
-
 .header-tools {
   display: flex;
   align-items: center;
@@ -267,6 +262,32 @@ html:not(.js) .site-header.kw-bar {
 
 .kw-hero--flow .kw-btn--secondary {
   background: var(--glass);
+}
+
+/* The hero is the grid of the design CSS, so the page gutter and width come from its padding. */
+.home-hero {
+  padding-left: max(var(--page-gutter-sm), calc((100% - var(--container-max)) / 2 + var(--page-gutter-sm)));
+  padding-right: max(var(--page-gutter-sm), calc((100% - var(--container-max)) / 2 + var(--page-gutter-sm)));
+  /* The aurora reaches past its column. Only the window edge may cut it; never scroll sideways. */
+  overflow-x: clip;
+}
+
+@media (min-width: 768px) {
+  .home-hero {
+    padding-left: max(var(--page-gutter-md), calc((100% - var(--container-max)) / 2 + var(--page-gutter-md)));
+    padding-right: max(var(--page-gutter-md), calc((100% - var(--container-max)) / 2 + var(--page-gutter-md)));
+  }
+}
+
+/* The words stay above the aurora. A hover must not restart a paused mark. */
+.home-hero .hero-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.home-hero .kw-hero__mark {
+  pointer-events: none;
 }
 
 .hero-note {
