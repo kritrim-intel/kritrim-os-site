@@ -89,7 +89,7 @@ export default function Home() {
 
       <section className="section">
         <div className="container memory">
-          <Heading eyebrow="Memory you control" title={<>You can read <Accent>what it knows about you.</Accent></>}>
+          <Heading large eyebrow="Memory you control" title={<>You can read <Accent>what it knows about you.</Accent></>}>
             <p className="section-copy">Kritrim notes useful facts you tell it and lists each one in plain words. Correct a fact, pin it, delete it, or turn memory off.</p>
             <p className="section-copy">When a reply uses a memory, Kritrim shows you which one.</p>
           </Heading>
@@ -105,7 +105,7 @@ export default function Home() {
 
       <section className="section section-compact">
         <div className="container">
-          <Heading eyebrow="What Kritrim stands for" title={<>Four things that <Accent>stay with you.</Accent></>} />
+          <Heading large eyebrow="What Kritrim stands for" title={<>Four things that <Accent>stay with you.</Accent></>} />
         </div>
       </section>
 
@@ -113,14 +113,14 @@ export default function Home() {
 
       <section className="section">
         <div className="container">
-          <Heading eyebrow="What you can do today" title={<>Built for everyday questions <Accent>and longer work.</Accent></>} />
+          <Heading large eyebrow="What you can do today" title={<>Built for everyday questions <Accent>and longer work.</Accent></>} />
           <Cards items={TODAY} />
         </div>
       </section>
 
       <section className="section section-compact">
         <div className="container">
-          <Heading eyebrow="Private by design" title={<>What stays, <Accent>and what goes out.</Accent></>}>
+          <Heading large eyebrow="Private by design" title={<>What stays, <Accent>and what goes out.</Accent></>}>
             <div className="two-lists">
               <List title="Stays on your computer" items={STAYS} />
               <List title="Uses the internet" items={INTERNET} />
@@ -132,7 +132,7 @@ export default function Home() {
 
       <section className="section section-compact">
         <div className="container">
-          <Heading eyebrow="Getting started" title={<>Three steps, <Accent>and no account.</Accent></>}>
+          <Heading large eyebrow="Getting started" title={<>Three steps, <Accent>and no account.</Accent></>}>
             <ol className="start-steps">
               {START.map(([title, body]) => (
                 <li key={title}>
@@ -147,7 +147,7 @@ export default function Home() {
 
       <section className="section section-compact">
         <div className="container">
-          <Heading eyebrow="Is it for you?" title={<>A good fit, <Accent>or not yet?</Accent></>}>
+          <Heading large eyebrow="Is it for you?" title={<>A good fit, <Accent>or not yet?</Accent></>}>
             <div className="two-lists">
               <List title="A good fit if you" items={FIT} />
               <List title="Not the right choice yet if you" items={NOT_YET} />

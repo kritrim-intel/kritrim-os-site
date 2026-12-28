@@ -12,12 +12,12 @@ export function PageHero({ eyebrow, title, lead }: { eyebrow: string; title: Rea
   );
 }
 
-// A section's heading card: overline, headline, and optional text.
-export function Heading({ eyebrow, title, children }: { eyebrow: string; title: ReactNode; children?: ReactNode }) {
+// A section's heading card: overline, headline, and optional text. Home uses the large headline size.
+export function Heading({ eyebrow, title, large, children }: { eyebrow: string; title: ReactNode; large?: boolean; children?: ReactNode }) {
   return (
     <div className="section-head kw-glass">
       <span className="kw-overline">{eyebrow}</span>
-      <h2 className="section-title">{title}</h2>
+      <h2 className={large ? 'section-title kw-h2' : 'section-title'}>{title}</h2>
       {children}
     </div>
   );
