@@ -15,7 +15,7 @@ declare global {
       pour: (path: SVGPathElement, x: number, into: boolean) => void;
       stepStyle: (p: number, i: number) => { opacity: string; transform: string };
       livingLogo: (canvas: HTMLCanvasElement) => LivingLogo | null;
-      headerMark: (host: HTMLElement) => { wake: () => void; stop: () => void };
+      headerMark: (host: HTMLElement, options: { state: 'idle'; active: boolean }) => { play: (on: boolean) => void; stop: () => void };
     };
   }
 }
@@ -93,15 +93,7 @@ export function useBackground(): { field: RefObject<SVGSVGElement | null>; dust:
     if (!svg || !canvas || !kit) return;
     const draw = kit.flowField(svg);
     const particles = kit.particles(canvas);
-    // The header mark builds once per visit, then wakes while the page scrolls.
-    const host = document.querySelector<HTMLElement>('.site-header .kw-mark');
-    const mark = host ? kit.headerMark(host) : null;
-    let lastY = window.scrollY;
     const stop = onChange(() => {
-      if (window.scrollY !== lastY) {
-        lastY = window.scrollY;
-        mark?.wake();
-      }
       draw(journey());
       rise();
       // Particles follow the scroll position and stay still under reduced motion.
@@ -115,10 +107,7 @@ export function useBackground(): { field: RefObject<SVGSVGElement | null>; dust:
         header.classList.toggle('is-void', !!chapter && chapter.top <= edge && chapter.bottom >= edge);
       }
     });
-    return () => {
-      stop();
-      mark?.stop();
-    };
+    return stop;
   }, []);
   return { field, dust };
 }

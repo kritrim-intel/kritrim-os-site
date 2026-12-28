@@ -1,4 +1,5 @@
 import { Shell } from '../components/Layout';
+import { HeroMark } from '../components/HeroMark';
 import { useLogoChapter } from '../components/flow';
 import { Accent, BASE, Cards, Heading } from '../components/parts';
 
@@ -68,23 +69,22 @@ function LogoChapter() {
 export default function Home() {
   return (
     <Shell current="index.html">
-      <section className="kw-hero--flow">
-        <div className="container">
-          <div className="hero-copy">
-            <span className="kw-overline">Private by design</span>
-            <h1 className="kw-h1">
-              AI that <Accent>stays yours.</Accent>
-            </h1>
-            <p className="kw-lead">
-              Kritrim is a personal AI assistant that runs on your own computer. Your chats and memories stay there, and you choose the model that answers.
-            </p>
-            <div className="kw-actions">
-              <a className="kw-btn" href="downloads.html">See the downloads</a>
-              <a className="kw-btn kw-btn--secondary" href="about.html" data-glass>Who is behind it</a>
-            </div>
-            <p className="hero-note" data-bare>For Linux and Mac first. Windows comes later.</p>
+      <section className="kw-hero--flow home-hero">
+        <div className="hero-copy">
+          <span className="kw-overline">Private by design</span>
+          <h1 className="kw-h1">
+            AI that stays <Accent>yours.</Accent>
+          </h1>
+          <p className="kw-lead">
+            Kritrim is a personal AI assistant that runs on your own computer. Your chats and memories stay there, and you choose the model that answers.
+          </p>
+          <div className="kw-actions">
+            <a className="kw-btn" href="downloads.html">See the downloads</a>
+            <a className="kw-btn kw-btn--secondary" href="about.html" data-glass>Who is behind it</a>
           </div>
+          <p className="hero-note" data-bare>For Linux and Mac first. Windows comes later.</p>
         </div>
+        <HeroMark />
       </section>
 
       <section className="section">

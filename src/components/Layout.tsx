@@ -15,13 +15,13 @@ const NAV_ITEMS: { label: string; href: PageId }[] = [
   { label: 'About', href: 'about.html' },
 ];
 
-// The header mark. The still Signature is written as markup, so React leaves it alone when the
-// design script swaps in its canvases. It also shows before and without JavaScript.
+// The header mark: the still Signature with the heart state's dot, drawn by CSS alone.
 function Brand() {
-  const still = `<img src="${BASE}assets/logo/kritrim-signature.svg" alt="" width="40" height="40">`;
   return (
     <a className="brand" href="index.html" aria-label="Kritrim home">
-      <span className="kw-mark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: still }} />
+      <span className="kw-mark kw-mark--heart" aria-hidden="true">
+        <img src={`${BASE}assets/logo/kritrim-signature.svg`} alt="" width="40" height="40" />
+      </span>
       <span className="brand-word">Kritrim</span>
     </a>
   );
