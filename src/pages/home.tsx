@@ -1,44 +1,45 @@
 import { Shell } from '../components/Layout';
 import { useLogoChapter } from '../components/flow';
-import { Icon, type IconName } from '../components/icons';
-import { Accent, BASE } from '../components/parts';
+import { Accent, BASE, Cards, Heading } from '../components/parts';
 
 // The logo chapter shows these four steps as the living logo builds.
 const STEPS = [
-  {
-    title: 'Start with a conversation.',
-    label: '01 / THE CORE',
-    body: 'Kritrim is an AI chat interface created to give your ideas a place to land. Ask a question, explore a topic, or turn a first thought into something more structured.',
-    points: ['AI chat', 'Idea exploration', 'Writing support'],
-  },
-  {
-    title: 'Keep the thinking clear.',
-    label: '02 / THE INTERFACE',
-    body: 'A focused workspace keeps the conversation at the centre. Spend less effort finding your place and more time developing the question, plan, or answer.',
-    points: ['Focused workspace', 'Readable responses', 'Simple controls'],
-  },
-  {
-    title: 'Make room for bigger ideas.',
-    label: '03 / THE TOOLKIT',
-    body: 'Kritrim’s product direction is about extending useful capabilities without making the experience feel complicated. The tool should serve the task — not the other way around.',
-    points: ['Expandable tools', 'Workflow support', 'Useful integrations'],
-  },
-  {
-    title: 'Meet people where they work.',
-    label: '04 / EVERY DEVICE',
-    body: 'Our download hub is organised around the platforms our community uses. As releases become available, each platform entry will lead to its matching Kritrim installer.',
-    points: ['Windows', 'macOS', 'Linux', 'Android & iOS'],
-  },
+  { label: 'Your computer', title: 'It runs where you are.', body: 'Kritrim is a desktop app. Your chats are saved on your computer, not in an online account.' },
+  { label: 'Your model', title: 'You choose who answers.', body: 'Pick a model that suits the question and your hardware, and change it at any time.' },
+  { label: 'Your memory', title: 'It learns, and you can look.', body: 'What it notes about you is on one screen, in plain words, ready to correct or delete.' },
+  { label: 'Your choice', title: 'You decide what it does.', body: 'Set your own rules, choose a persona, or switch memory off. Your data stays either way.' },
 ];
 
-const FEATURES: { title: string; body: string; icon: IconName }[] = [
-  { title: 'Software support', body: 'Practical help with setup, troubleshooting, maintenance, and the day-to-day issues that interrupt work.', icon: 'wrench' },
-  { title: 'AI applications', body: 'Useful AI experiences that make research, writing, planning, and information work feel more approachable.', icon: 'lightbulb' },
-  { title: 'Custom development', body: 'Purpose-built websites, internal tools, integrations, and prototypes shaped around a real problem.', icon: 'code' },
-  { title: 'Digital workflows', body: 'Connect the steps, reduce repetitive effort, and make the tools you already use work better together.', icon: 'workflow' },
-  { title: 'Careful by design', body: 'Clear communication, considered implementation, and solutions that are easier to understand and maintain.', icon: 'shield-check' },
-  { title: 'Cross-platform thinking', body: 'Experiences planned for the devices and environments people actually use — desktop, web, and mobile.', icon: 'globe' },
+const TODAY: [string, string][] = [
+  ['Ask, write and plan', 'Chat about an idea, a draft or a problem. Stop a reply, edit your question and try again.'],
+  ['Match the model to the job', 'Use a small model for quick answers or a larger one when your computer can run it.'],
+  ['Give it a role', 'Set up a persona for a topic, with its own rules, and choose it when you need it.'],
+  ['Keep projects together', 'Group related chats in a project, so you can find them again.'],
+  ['Ask about a picture', 'Add an image and ask what it shows. This needs a model that can read images.'],
+  ['Take your work with you', 'Save a chat as Markdown, plain text, Word or PDF.'],
 ];
+
+const STAYS = ['Your chats and images', 'What Kritrim remembers about you', 'Your personas, rules and settings'];
+const INTERNET = ['Downloading Kritrim and Ollama', 'Downloading a model you choose', 'Opening a web link you click'];
+const FIT = ['Hold back personal or work topics from online chatbots', 'Want to see and control what an assistant remembers', 'Are happy to install one extra app'];
+const NOT_YET = ['Need the strongest models that run only online', 'Have an older computer with little memory', 'Want it on your phone'];
+
+const START: [string, string][] = [
+  ['Install Ollama', 'Ollama is a separate app that runs AI models on your computer.'],
+  ['Install Kritrim', 'Open it and use Check setup. It tells you what is still missing.'],
+  ['Choose a model', 'Download one that fits your computer’s memory, then ask your first question.'],
+];
+
+function List({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div>
+      <h3>{title}</h3>
+      <ul className="plain-list">
+        {items.map((item) => <li key={item}>{item}</li>)}
+      </ul>
+    </div>
+  );
+}
 
 function LogoChapter() {
   const chapter = useLogoChapter();
@@ -54,9 +55,6 @@ function LogoChapter() {
               <span>{step.label}</span>
               <h2 className="kw-h2">{step.title}</h2>
               <p>{step.body}</p>
-              <ul className="step-points">
-                {step.points.map((point) => <li key={point}>{point}</li>)}
-              </ul>
             </div>
           ))}
           <div className="kw-progress" />
@@ -73,88 +71,95 @@ export default function Home() {
       <section className="kw-hero--flow">
         <div className="container">
           <div className="hero-copy">
-            <span className="kw-overline">Independent software studio</span>
+            <span className="kw-overline">Private by design</span>
             <h1 className="kw-h1">
-              Technology should feel like <Accent>an advantage.</Accent>
+              AI that <Accent>stays yours.</Accent>
             </h1>
             <p className="kw-lead">
-              Kritrim creates useful software, supports the tools people rely on, and turns ambitious ideas into practical digital products. Meet Kritrim — our AI chat experience and the beginning of what we’re building.
+              Kritrim is a personal AI assistant that runs on your own computer. Your chats and memories stay there, and you choose the model that answers.
             </p>
             <div className="kw-actions">
-              <a className="kw-btn" href="downloads.html">
-                Explore Kritrim <Icon name="arrow-up-right" className="inline-icon" />
-              </a>
-              <a className="kw-btn kw-btn--secondary" href="contact.html" data-glass>Tell us what you need</a>
+              <a className="kw-btn" href="downloads.html">See the downloads</a>
+              <a className="kw-btn kw-btn--secondary" href="about.html" data-glass>Who is behind it</a>
             </div>
-            <p className="hero-tagline" data-bare>Private by design</p>
-            <div className="hero-meta" data-bare>
-              <span><i /> Software support</span>
-              <span><i /> AI products</span>
-              <span><i /> Custom solutions</span>
-            </div>
+            <p className="hero-note" data-bare>For Linux and Mac first. Windows comes later.</p>
           </div>
         </div>
       </section>
 
-      <section className="trust-strip" aria-label="Product ecosystem" data-glass>
-        <div className="container">
-          <div className="trust-label">Made to work across your world</div>
+      <section className="section">
+        <div className="container memory">
+          <Heading large eyebrow="Memory you control" title={<>You can read <Accent>what it knows about you.</Accent></>}>
+            <p className="section-copy">Kritrim notes useful facts you tell it and lists each one in plain words. Correct a fact, pin it, delete it, or turn memory off.</p>
+            <p className="section-copy">When a reply uses a memory, Kritrim shows you which one.</p>
+          </Heading>
+          <figure className="kw-glass" data-glass>
+            <picture>
+              <source media="(max-width: 859px)" srcSet={`${BASE}assets/content/memory-small.webp`} />
+              <img src={`${BASE}assets/content/memory.webp`} alt="Kritrim’s memory screen. Memory is on. Under Facts about you it lists: The user keeps bees in Brno, with buttons to pin, edit and delete it." />
+            </picture>
+            <figcaption>Kritrim 0.0.5, with a made-up example.</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section className="section" id="what-we-do">
+      <section className="section section-compact">
         <div className="container">
-          <div className="center-heading kw-glass">
-            <span className="kw-overline">A practical technology partner</span>
-            <h2 className="section-title kw-h2">
-              From everyday support to <Accent>what comes next.</Accent>
-            </h2>
-            <p className="section-copy">
-              We bring product thinking and hands-on software support together. Whether you need a dependable application, a better workflow, or a fresh concept developed, Kritrim is here to help move it forward.
-            </p>
-          </div>
-          <div className="feature-grid">
-            {FEATURES.map((feature) => (
-              <article key={feature.title} className="feature-card" data-glass>
-                <div className="feature-icon">
-                  <Icon name={feature.icon} />
-                </div>
-                <h3>{feature.title}</h3>
-                <p>{feature.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="ki-build">
-        <div className="container">
-          <div className="center-heading kw-glass">
-            <span className="kw-overline">Meet Kritrim, piece by piece</span>
-            <h2 className="section-title kw-h2">
-              A clearer way to work, <Accent>built around you.</Accent>
-            </h2>
-            <p className="section-copy">
-              Four steps, in order.
-            </p>
-          </div>
+          <Heading large eyebrow="What Kritrim stands for" title={<>Four things that <Accent>stay with you.</Accent></>} />
         </div>
       </section>
 
       <LogoChapter />
 
+      <section className="section">
+        <div className="container">
+          <Heading large eyebrow="What you can do today" title={<>Built for everyday questions <Accent>and longer work.</Accent></>} />
+          <Cards items={TODAY} />
+        </div>
+      </section>
+
       <section className="section section-compact">
         <div className="container">
-          <div className="build-panel" data-glass>
-            <div>
-              <span className="kw-overline">Your idea is the next component</span>
-              <h2 className="build-title">Have a problem worth solving?</h2>
-              <p>Tell us what you are trying to build. We’ll help shape the right software solution.</p>
+          <Heading large eyebrow="Private by design" title={<>What stays, <Accent>and what goes out.</Accent></>}>
+            <div className="two-lists">
+              <List title="Stays on your computer" items={STAYS} />
+              <List title="Uses the internet" items={INTERNET} />
             </div>
-            <a className="kw-btn" href="contact.html#build">
-              We will build for you <Icon name="arrow-up-right" className="inline-icon" />
-            </a>
-          </div>
+            <p className="section-copy">Your messages go to the model app you set up. By default that is Ollama on the same computer. If you connect Kritrim to Ollama on another computer, your messages go there.</p>
+          </Heading>
+        </div>
+      </section>
+
+      <section className="section section-compact">
+        <div className="container">
+          <Heading large eyebrow="Getting started" title={<>Three steps, <Accent>and no account.</Accent></>}>
+            <ol className="start-steps">
+              {START.map(([title, body]) => (
+                <li key={title}>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </li>
+              ))}
+            </ol>
+          </Heading>
+        </div>
+      </section>
+
+      <section className="section section-compact">
+        <div className="container">
+          <Heading large eyebrow="Is it for you?" title={<>A good fit, <Accent>or not yet?</Accent></>}>
+            <div className="two-lists">
+              <List title="A good fit if you" items={FIT} />
+              <List title="Not the right choice yet if you" items={NOT_YET} />
+            </div>
+          </Heading>
+        </div>
+      </section>
+
+      <section className="section closing">
+        <div className="container">
+          <h2 className="kw-h1" data-bare>Your device. Your data. <Accent>Your choice.</Accent></h2>
+          <a className="kw-btn" href="downloads.html">See the downloads</a>
         </div>
       </section>
     </Shell>

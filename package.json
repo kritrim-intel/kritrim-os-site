@@ -9,7 +9,7 @@
     "design:check": "node scripts/design-check.mjs",
     "guard": "node scripts/leak-guard.mjs",
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/prerender.mjs && node scripts/finish-build.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/prerender.mjs && node scripts/finish-build.mjs && node scripts/check-address.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

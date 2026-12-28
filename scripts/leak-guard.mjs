@@ -12,7 +12,7 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // File names that only the private design source has.
 const FORBIDDEN_NAMES = [
   'tokens.json', 'design-system.json', 'manifest.json', 'rebuild.md', 'flow.md',
-  'accessibility.md', 'colour.md', 'logo.md', 'motion.md', 'shape-and-space.md', 'type.md', 'voice.md',
+  'accessibility.md', 'colour.md', 'logo.md', 'motion.md', 'shape-and-space.md', 'type.md', 'voice.md', 'content.md',
 ];
 
 const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: repoRoot, encoding: 'utf8' }).split('\0').filter(Boolean);

@@ -20,6 +20,8 @@ npm run guard
 npm run build
 ```
 
+`npm run build` ends with `scripts/check-address.mjs`, which fails if the contact address appears in one piece, or as a mailto link, in the source or the built site.
+
 `npm run design` fails if a token is missing or a value is malformed, and writes nothing in that case.
 
 ## How design reaches the site
