@@ -289,33 +289,9 @@ html:not(.js) .site-header.kw-bar {
   color: var(--text);
 }
 
-/* Sections */
+/* Sections: one gap below each, nothing above the next. */
 .section {
-  padding: var(--space-16) 0;
-}
-
-.section-compact {
-  padding-top: 0;
-}
-
-.section-block {
-  margin-top: var(--space-16);
-}
-
-@media (min-width: 768px) {
-  .section {
-    padding: var(--space-24) 0;
-  }
-
-  .section-block {
-    margin-top: var(--space-24);
-  }
-}
-
-@media (min-width: 1440px) {
-  .section {
-    padding: var(--space-32) 0;
-  }
+  padding: 0 0 var(--section-gap);
 }
 
 .section-title {
@@ -374,7 +350,7 @@ html:not(.js) .site-header.kw-bar {
 /* The chapter's static layout: no JavaScript, or reduced motion. The bundle pins it otherwise. */
 .kw-chapter:not(.is-live) {
   height: auto;
-  padding: var(--space-16) 0;
+  padding: var(--section-gap) 0;
 }
 
 .kw-chapter:not(.is-live) .kw-pin {
@@ -413,7 +389,7 @@ html:not(.js) .site-header.kw-bar {
 
 /* Page hero (inner pages) */
 .page-hero {
-  padding: 48px 0 24px;
+  padding: 48px 0 var(--section-gap);
 }
 
 .platform-card h3 {
@@ -551,13 +527,16 @@ html:not(.js) .site-header.kw-bar {
   --text-muted: var(--text);
 }
 
-/* Keep the curved edges of the logo chapter clear of copy: 22vh above it, 32vh below. */
-.js #ki-build {
-  padding-bottom: 22vh;
-}
+/* Keep the curved edges of the logo chapter clear of copy: 20vh above it, 24vh below. Only where
+   the edges are drawn: with JavaScript and motion allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .section:has(+ .kw-chapter) {
+    padding-bottom: 20vh;
+  }
 
-.js .kw-chapter + .section {
-  padding-top: 32vh;
+  .js .kw-chapter + .section {
+    padding-top: 24vh;
+  }
 }
 
 /* Services are glass cards; install cards are glass rows. */
@@ -610,31 +589,6 @@ html:not(.js) .site-header.kw-bar {
 .section-head > .kw-overline,
 .section-head > .section-title {
   margin: 0;
-}
-
-.memory {
-  display: grid;
-  gap: 12px;
-}
-
-.memory .section-head {
-  margin: 0;
-}
-
-.memory figure {
-  margin: 0;
-}
-
-.memory img {
-  width: 100%;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-}
-
-.memory figcaption {
-  margin-top: 8px;
-  color: var(--text-muted);
-  font: 400 13px/18px "Montserrat", system-ui, sans-serif;
 }
 
 .plain-list {
@@ -745,11 +699,6 @@ html:not(.js) .site-header.kw-bar {
 }
 
 @media (min-width: 768px) {
-  .memory {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    align-items: center;
-  }
-
   .two-lists,
   .people {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -779,4 +728,14 @@ html:not(.js) .site-header.kw-bar {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+}
+
+/* The last thing in a section adds no margin, so the space below it is the one section gap. */
+.section .container > :last-child,
+.page-hero .container > :last-child {
+  margin-bottom: 0;
+}
+
+.contact-layout > * {
+  margin-bottom: 0;
 }

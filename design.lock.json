@@ -1,13 +1,13 @@
 {
   "design": {
     "repo": "kritrim-intel/kritrim-design",
-    "tag": "v0.0.14",
-    "commit": "741fc1da20a55e4d8e1b6b4bbecb849747dee08a"
+    "tag": "v0.0.15",
+    "commit": "fd3609aafbf01634a2620652e7bf946863252c42"
   },
   "sources": {
-    "web/tokens.json": "90ddf8f88ae6ba01cde9a88b7ea411bf26cd9e6131051b24b66df99b7a6c6f93",
-    "web/components/bundle.css": "26f3df422c6434fbdb9000223354796b77c1ee47c571d31865baadf8c591c443",
-    "web/components/bundle.js": "16b8e7147b56f23f977326fce97589b595cebe1c97b475df1dca0990b9260e2e",
+    "web/tokens.json": "33d4a02a46fbef6a98744c56a8ebb1c9990c53f42e8727acc566b135f89929af",
+    "web/components/bundle.css": "c4418a874bff4ba746363ccf53bb16328dfe3cf1051bcfb99eceb9be5aac26c2",
+    "web/components/bundle.js": "8f89ad08cf1d1545a2e81e10ee6c03c5fd8ce276b9a8a7ac892b31e7b7b50f48",
     "fonts/OFL.txt": "c728a3aba1e525cd21a459a13dcc23c89c1b04bbefc5f11a0e2b6b9b9ccb77ce",
     "fonts/Montserrat-400.woff2": "4b5816bbfc52587979139951355fe4048da02ce60e40cef8e4a1efb6cd396281",
     "fonts/Montserrat-500.woff2": "b52de70853ed4bac82f0c4cc5d6c7da8d588de61d97e8c30b99e40eefcde5a44",
@@ -16,11 +16,15 @@
     "brand/logo/master/kritrim-essence.svg": "74a004e4ea2ef93921df0c85946bd2f1158b9512adbf7951d2c25c08b608b70f",
     "brand/logo/master/kritrim-signature.svg": "cb83be047110cff91b14fdfdff4f6e5d3ff1c7b8dff8f6003be1fd1772bba29a",
     "brand/logo/master/kritrim-app-icon.svg": "52fc6737928a9281ce35dde9047199659a0282293f30e2ebfab541754ceb85ca",
-    "web/content/memory.webp": "8c1526733ea73b8a6d4e1f757309fb3c86a122c9a0ccbc830245d404c85c7a50",
-    "web/content/memory-small.webp": "a0e28372eb40046442046163919378b13de096590c07d7ae731b036ab2f051a2"
+    "web/content/screens/edit-small.webp": "243421d7ab032b68a0c6e3c6bb4c7a3ac55856e4226b6663f1207505dc94c1f5",
+    "web/content/screens/edit-wide.webp": "b09d209cd0b8a1fbd616348b60d76c65d7014bf46b08ede86d417bff2accec34",
+    "web/content/screens/memory-small.webp": "0f746c8110a3ea44307606f97b0fdf0e337c8caa28721cc2a440f3e74fd8bb3d",
+    "web/content/screens/memory-wide.webp": "c7d5c735453f3cdd62219d0e28556ca1995d0e29c7ff8a0a3aa26c3dddf54339",
+    "web/content/screens/soul-small.webp": "43cadf8425666a68f17c57847427d3a39967882f2de4fe714aef92e7e364336a",
+    "web/content/screens/soul-wide.webp": "887289c9b9dde8e3eb4e7d11ddba3191f59c6e3a9af29d792f6dc2e6f4f5ad9b"
   },
   "outputs": {
-    "public/assets/design/kritrim.css": "d477ec6bf8cf852c0f1ffdf1e47f7cdfd7cc3d3a05bca9ebba9088c29a1c9001",
+    "public/assets/design/kritrim.css": "f1f8e7922c1bc0e26747c39e5e05f503d8c5262d1eb359dc20a512ed70775ad1",
     "public/assets/fonts/Montserrat-400.woff2": "4b5816bbfc52587979139951355fe4048da02ce60e40cef8e4a1efb6cd396281",
     "public/assets/fonts/Montserrat-500.woff2": "b52de70853ed4bac82f0c4cc5d6c7da8d588de61d97e8c30b99e40eefcde5a44",
     "public/assets/fonts/Montserrat-600.woff2": "9f5f68f23573a4df9d5ce9fdd7c28154b326232e7dc31731a2a2deaa2ab6ca43",
@@ -29,8 +33,12 @@
     "public/assets/logo/kritrim-essence.svg": "74a004e4ea2ef93921df0c85946bd2f1158b9512adbf7951d2c25c08b608b70f",
     "public/assets/logo/kritrim-signature.svg": "cb83be047110cff91b14fdfdff4f6e5d3ff1c7b8dff8f6003be1fd1772bba29a",
     "public/favicon.svg": "52fc6737928a9281ce35dde9047199659a0282293f30e2ebfab541754ceb85ca",
-    "public/assets/js/bundle.js": "16b8e7147b56f23f977326fce97589b595cebe1c97b475df1dca0990b9260e2e",
-    "public/assets/content/memory.webp": "8c1526733ea73b8a6d4e1f757309fb3c86a122c9a0ccbc830245d404c85c7a50",
-    "public/assets/content/memory-small.webp": "a0e28372eb40046442046163919378b13de096590c07d7ae731b036ab2f051a2"
+    "public/assets/js/bundle.js": "8f89ad08cf1d1545a2e81e10ee6c03c5fd8ce276b9a8a7ac892b31e7b7b50f48",
+    "public/assets/content/screens/edit-small.webp": "243421d7ab032b68a0c6e3c6bb4c7a3ac55856e4226b6663f1207505dc94c1f5",
+    "public/assets/content/screens/edit-wide.webp": "b09d209cd0b8a1fbd616348b60d76c65d7014bf46b08ede86d417bff2accec34",
+    "public/assets/content/screens/memory-small.webp": "0f746c8110a3ea44307606f97b0fdf0e337c8caa28721cc2a440f3e74fd8bb3d",
+    "public/assets/content/screens/memory-wide.webp": "c7d5c735453f3cdd62219d0e28556ca1995d0e29c7ff8a0a3aa26c3dddf54339",
+    "public/assets/content/screens/soul-small.webp": "43cadf8425666a68f17c57847427d3a39967882f2de4fe714aef92e7e364336a",
+    "public/assets/content/screens/soul-wide.webp": "887289c9b9dde8e3eb4e7d11ddba3191f59c6e3a9af29d792f6dc2e6f4f5ad9b"
   }
 }

@@ -36,7 +36,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section-compact">
+      <section className="section">
         <div className="container">
           <Heading eyebrow="How we got here" title={<>It started <Accent>on a phone.</Accent></>}>
             <dl className="history">
@@ -51,7 +51,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section-compact">
+      <section className="section">
         <div className="container">
           <Heading eyebrow="Who we are" title={<>Two builders, <Accent>one direction.</Accent></>} />
           <div className="people">
@@ -66,14 +66,14 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section-compact">
+      <section className="section">
         <div className="container">
           <Heading eyebrow="How we decide" title={<>Three rules <Accent>we hold ourselves to.</Accent></>} />
           <Cards items={RULES} />
         </div>
       </section>
 
-      <section className="section section-compact">
+      <section className="section">
         <div className="container">
           <Heading eyebrow="What comes next" title={<>Planned, <Accent>not promised.</Accent></>}>
             <ul className="plain-list">
