@@ -15,11 +15,11 @@ const NAV_ITEMS: { label: string; href: PageId }[] = [
   { label: 'About', href: 'about.html' },
 ];
 
-// The header mark: the still Signature with the heart state's dot, drawn by CSS alone.
+// The header mark: the plain, still Signature.
 function Brand() {
   return (
     <a className="brand" href="index.html" aria-label="Kritrim home">
-      <span className="kw-mark kw-mark--heart" aria-hidden="true">
+      <span className="kw-mark" aria-hidden="true">
         <img src={`${BASE}assets/logo/kritrim-signature.svg`} alt="" width="40" height="40" />
       </span>
       <span className="brand-word">Kritrim</span>

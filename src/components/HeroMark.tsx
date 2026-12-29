@@ -1,52 +1,28 @@
-// The hero mark on Home: the complete logo with a moving aurora, from 1024px wide.
+// The hero mark on Home: the complete logo with an aurora that circles it, at every width.
 // The drawing code is the generated script (window.KritrimWeb). The layout comes from the design CSS.
-import { useEffect, useRef, useState } from 'react';
-import { Icon } from './icons';
+// The still image shows until the script runs, and without JavaScript. Pressing the logo pauses and plays it.
+import { useEffect, useRef } from 'react';
+
+// Paths are relative to the site root, so they work under the GitHub Pages base path.
+const BASE = import.meta.env.BASE_URL;
 
 export function HeroMark() {
-  const host = useRef<HTMLDivElement>(null);
-  const mark = useRef<{ play: (on: boolean) => void; stop: () => void } | null>(null);
-  const [started, setStarted] = useState(false);
-  const [paused, setPaused] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
 
-  // Starts the first time the screen is wide enough. The script itself stops drawing
-  // while the mark is off screen or hidden.
   useEffect(() => {
-    const element = host.current;
+    const section = button.current?.closest<HTMLElement>('.kw-hero--flow');
     const kit = window.KritrimWeb;
-    if (!element || !kit) return;
-    const wide = window.matchMedia('(min-width: 1024px)');
-    const start = () => {
-      if (mark.current || !wide.matches) return;
-      mark.current = kit.headerMark(element, { state: 'idle', active: true });
-      setStarted(true);
-    };
-    start();
-    wide.addEventListener('change', start);
-    return () => {
-      wide.removeEventListener('change', start);
-      mark.current?.stop();
-      mark.current = null;
-      element.replaceChildren();
-    };
+    if (!section || !kit) return;
+    const hero = kit.heroMark(section);
+    return () => hero.stop();
   }, []);
 
-  const label = paused ? 'Play the movement' : 'Pause the movement';
   return (
     <div className="kw-hero__art kw-hero__art--mark">
-      <div ref={host} className="kw-hero__mark" aria-hidden="true" />
-      <button
-        type="button"
-        className="kw-theme"
-        aria-label={label}
-        title={label}
-        hidden={!started}
-        onClick={() => {
-          mark.current?.play(paused);
-          setPaused(!paused);
-        }}
-      >
-        <Icon name={paused ? 'play' : 'pause'} />
+      <button ref={button} className="kw-hero__pause" type="button" aria-label="Kritrim logo: pause or play the movement" aria-pressed="false">
+        <span className="kw-hero__mark" aria-hidden="true">
+          <img src={`${BASE}assets/logo/kritrim-signature.svg`} alt="" />
+        </span>
       </button>
     </div>
   );

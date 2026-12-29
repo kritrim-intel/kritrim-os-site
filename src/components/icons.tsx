@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 // Lucide icons (lucide-static 1.96.0, ISC licence), inline SVG, 2px stroke.
 // The shapes are copied from the official SVG files. No icon font and no other icon set.
 export type IconName =
-  'sun' | 'moon' | 'menu' | 'x' | 'arrow-up' | 'arrow-up-right' | 'sparkles' | 'info' | 'clock' | 'copy' | 'command' | 'wrench' | 'lightbulb' | 'code' | 'workflow' | 'shield-check' | 'globe' | 'pause' | 'play';
+  'sun' | 'moon' | 'menu' | 'x' | 'arrow-up' | 'arrow-up-right' | 'sparkles' | 'info' | 'clock' | 'copy' | 'command' | 'wrench' | 'lightbulb' | 'code' | 'workflow' | 'shield-check' | 'globe';
 
 const SHAPES: Record<IconName, ReactNode> = {
   sun: (<><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></>),
@@ -22,8 +22,6 @@ const SHAPES: Record<IconName, ReactNode> = {
   code: (<><path d="m16 18 6-6-6-6" /> <path d="m8 6-6 6 6 6" /></>),
   workflow: (<><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></>),
   'shield-check': (<><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></>),
-  pause: (<><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></>),
-  play: (<><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></>),
   globe: (<><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></>),
 };
 

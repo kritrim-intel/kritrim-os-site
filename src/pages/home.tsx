@@ -69,7 +69,7 @@ function LogoChapter() {
 export default function Home() {
   return (
     <Shell current="index.html">
-      <section className="kw-hero--flow home-hero">
+      <section className="kw-hero kw-hero--flow home-hero">
         <div className="hero-copy">
           <span className="kw-overline">Private by design</span>
           <h1 className="kw-h1">

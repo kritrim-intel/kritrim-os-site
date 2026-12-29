@@ -1,5 +1,5 @@
 /* Kritrim Web: scroll-flow behaviour. One classic script, no library, no network.
-   Assigns window.KritrimWeb = { flowField, particles, pour, stepStyle, livingLogo, headerMark }. Usage: flow.md. */
+   Assigns window.KritrimWeb = { flowField, particles, pour, stepStyle, livingLogo, headerMark, heroMark }. Usage: flow.md. */
 (function () {
 // Artwork from the Kritrim logo masters. profile: distance from the centre (274,268) to the Essence edge, 256 angles.
 const ART={
@@ -255,10 +255,10 @@ function stepStyle(p, i) {
   const x = p * 4 - i, o = Math.min(i === 0 ? 1 : clamp((x + .04) / .16, 0, 1), i === 3 ? 1 : clamp((.98 - x) / .14, 0, 1));
   return { opacity: String(clamp(o, 0, 1)), transform: `translateY(${((.5 - clamp(x, 0, 1)) * 46).toFixed(1)}px)` };
 }
-// The living mark. On the site it is the hero mark: headerMark(host, { state: 'idle', active: true }) builds once, stays whole, and
-// its aurora keeps moving (owner, 28 December 2026). play(false) lets it rest, so give it a visible pause button. It stops drawing
-// off screen. The header mark is still and needs no script. Saved options, not in use: a moving header mark, headerMark(host), which
-// beats and rests, with wake() on scroll; and { state: 'thinking', loop: true }, which forms and dissolves.
+// The living mark. On the site it is the hero mark (owner, 29 December 2026): heroMark(section) shows the complete logo at once, with
+// an aurora that circles it without end. It stops drawing off screen. The header mark is still and needs no script.
+// Saved options, not in use: headerMark(host) builds once, beats with an aurora and rests, with wake() on scroll;
+// headerMark(host, { state: 'thinking', loop: true }) forms and dissolves.
 // A visit is the browser tab's session, so a site with several pages builds the mark on the first one only.
 let whole = false;
 try { whole = sessionStorage.getItem('kritrim-mark') === '1'; } catch (e) { /* storage blocked: build on each page */ }
@@ -271,7 +271,7 @@ function headerMark(host, options) {
   const STOPS = ['#00b2fd', '#5a3cff', '#a80cf7', '#fb70ce', '#fdc291'], RUN = 1.4; // seconds of thinking after the build; the whole run ends inside 5 seconds
   const big = host.clientWidth > 100; let n = 9; const rnd = () => (n = n * 16807 % 2147483647) / 2147483647;
   const DUST = Array.from({ length: big ? 260 : 74 }, () => { const th = rnd() * 6.283, r = rad(th) * Math.sqrt(rnd()) * .95; return { x: Math.cos(th) * r, y: -Math.sin(th) * r, f: rnd() * 6.283, d: .3 + rnd() * .2, s: rnd(), c: STOPS[Math.min(4, Math.floor((Math.cos(th) * r + .5) * 5))] }; });
-  const s = { b: whole && !looping && !active ? 1 : 0, dir: 1, hold: 0, t: 0, live: whole && !looping && !active ? 0 : 1, left: whole && !looping && !active ? 0 : RUN, over: false }, img = {};
+  const s = { b: o.build === false || (whole && !looping && !active) ? 1 : 0, dir: 1, hold: 0, t: 0, live: whole && !looping && !active ? 0 : 1, left: whole && !looping && !active ? 0 : RUN, over: false }, img = {};
   let raf = 0, last = 0;
   const outline = (x, C, M, grow, wave, turn) => { x.beginPath(); for (let i = 0; i <= 72; i++) { const th = i / 72 * 6.28319, r = rad(th) * M * grow * (1 + wave * (.05 * Math.sin(th * 3 + s.t * 3.2 + turn) + .035 * Math.cos(th * 5 - s.t * 2.4))); x.lineTo(C + Math.cos(th) * r, C - Math.sin(th) * r); } };
   const paint = (x, C, M, turn) => { const c = Math.cos(turn) * M * .5, q = Math.sin(turn) * M * .5, g = x.createLinearGradient(C - c, C + q, C + c, C - q); STOPS.forEach((v, i) => g.addColorStop(i / 4, v)); return g; };
@@ -282,9 +282,12 @@ function headerMark(host, options) {
     if (body.width !== Math.round(M)) body.width = body.height = Math.round(M);
     const k = ss(0, .5, s.b), form = ss(.34, .54, s.b), net = ss(.54, .86, s.b), on = form * (.55 + .45 * s.live), wave = .35 + .65 * s.live;
     A.clearRect(0, 0, Q, Q); // aurora: three soft sheets that turn slowly; CSS blurs this layer
-    (big ? [[1.5, .5, .5], [1.34, .65, -.7], [1.2, .85, .9]] : [[1.42, .5, .25], [1.28, .6, -.35], [1.16, .8, .5]]).forEach(([g, a, v], i) => { outline(A, Q / 2, Q / 2, g, (big ? 2.6 : 1.5) * wave, i * 2.1); A.globalAlpha = a * on; A.fillStyle = paint(A, Q / 2, Q / 2, .5 + i + s.t * v); A.fill(); });
+    (big ? [[1.5, .5, .63], [1.34, .65, .55], [1.2, .85, .72]] : [[1.42, .5, .25], [1.28, .6, -.35], [1.16, .8, .5]]).forEach(([g, a, v], i) => {
+      if (big) { A.save(); A.translate(Q / 2, Q / 2); A.rotate(s.t * v + i * .9); A.translate(-Q / 2, -Q / 2); } // all sheets travel the same way round, about 10 seconds a turn
+      outline(A, Q / 2, Q / 2, g, (big ? 2.6 : 1.5) * wave, i * 2.1); A.globalAlpha = a * on; A.fillStyle = paint(A, Q / 2, Q / 2, .5 + i + (big ? 0 : s.t * v)); A.fill();  if (big) A.restore();
+    });
     F.clearRect(0, 0, N, N);
-    outline(F, C, M, 1 + .1 * wave, wave, 9); F.globalAlpha = .55 * on; F.strokeStyle = paint(F, C, M, .5); F.lineWidth = Math.max(1, M * .018); F.stroke();
+    outline(F, C, M, 1 + .1 * wave, wave, 9); F.globalAlpha = .55 * on; F.strokeStyle = paint(F, C, M, big ? .5 - s.t * .63 : .5); F.lineWidth = Math.max(1, M * .018); F.stroke();
     if (form > 0) {
       B.globalCompositeOperation = 'source-over'; B.clearRect(0, 0, M, M); B.globalAlpha = form; B.drawImage(img.essence, 0, 0, M, M);
       if (net > 0) { const pulse = o.state !== 'thinking' ? 1 : 1 - .75 * s.live * (.5 + .5 * Math.cos(s.t * 6.28319 / 1.2)) * ss(.95, 1, s.b); B.save(); B.beginPath(); B.arc(M * .226, M * .537, M * .72 * net, 0, 7); B.clip(); B.globalAlpha = Math.min(1, net * 4) * pulse; B.drawImage(img.swarm, 0, 0, M, M); B.restore(); }
@@ -317,7 +320,7 @@ function headerMark(host, options) {
   }
   const go = () => { if (!raf && seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   const wake = () => { s.left = RUN; go(); }, link = host.closest('a') || host;
-  const enter = e => { if (e.pointerType === 'mouse') { s.over = true; wake(); } }, leave = () => { if (s.over) { s.over = false; wake(); } };
+  const enter = e => { if (e.pointerType === 'mouse' && !o.active) { s.over = true; wake(); } }, leave = () => { if (s.over) { s.over = false; wake(); } };
   link.addEventListener('pointerenter', enter); link.addEventListener('pointerleave', leave);
   document.addEventListener('visibilitychange', go); still.addEventListener('change', go);
   const RO = new ResizeObserver(go); RO.observe(host);
@@ -326,5 +329,16 @@ function headerMark(host, options) {
   const stop = () => { cancelAnimationFrame(raf); RO.disconnect(); IO.disconnect(); link.removeEventListener('pointerenter', enter); link.removeEventListener('pointerleave', leave); document.removeEventListener('visibilitychange', go); still.removeEventListener('change', go); };
   return { wake, stop, loop(on) { looping = on; wake(); }, play(on) { active = on; wake(); } };
 }
-window.KritrimWeb = { flowField, particles, pour, stepStyle, livingLogo: KritrimLogo, headerMark };
+// Starts the hero mark inside a .kw-hero--flow section. Pressing the logo pauses and plays it; there is no visible button.
+// Below 1024px the logo lies behind the words, so taps are read from the section. stop() removes everything.
+function heroMark(section) {
+  const host = section.querySelector('.kw-hero__mark'), button = section.querySelector('.kw-hero__pause'); let on = true;
+  const mark = headerMark(host, { state: 'idle', active: true, build: false });
+  const play = v => { on = v; mark.play(v); button.setAttribute('aria-pressed', String(!v)); };
+  const press = () => play(!on);
+  const tap = e => { if (innerWidth > 1023 || e.target.closest('a,button')) return; const r = host.getBoundingClientRect(); if (Math.hypot(e.clientX - r.x - r.width / 2, e.clientY - r.y - r.height / 2) < r.width * .42) press(); };
+  button.addEventListener('click', press); section.addEventListener('click', tap);
+  return { play, stop() { button.removeEventListener('click', press); section.removeEventListener('click', tap); mark.stop(); } };
+}
+window.KritrimWeb = { flowField, particles, pour, stepStyle, livingLogo: KritrimLogo, headerMark, heroMark };
 })();
