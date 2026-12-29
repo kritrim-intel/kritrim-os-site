@@ -1,5 +1,5 @@
 /* Kritrim Web: scroll-flow behaviour. One classic script, no library, no network.
-   Assigns window.KritrimWeb = { flowField, particles, pour, stepStyle, livingLogo, headerMark, heroMark }. Usage: flow.md. */
+   Assigns window.KritrimWeb = { flowField, particles, pour, stepStyle, livingLogo, headerMark, heroMark, appTour }. Usage: flow.md. */
 (function () {
 // Artwork from the Kritrim logo masters. profile: distance from the centre (274,268) to the Essence edge, 256 angles.
 const ART={
@@ -278,8 +278,8 @@ function headerMark(host, options) {
   function draw() {
     const S = host.clientWidth, d = Math.min(devicePixelRatio || 1, big ? 1.5 : 2), N = Math.round(S * 2 * d), M = S * d, C = N / 2; if (!S || !img.essence || !img.swarm) return;
     const Q = Math.min(N, 200); // the aurora is blurred anyway, so it is drawn small
-    if (face.width !== N) face.width = face.height = N; if (aura.width !== Q) aura.width = aura.height = Q;
-    if (body.width !== Math.round(M)) body.width = body.height = Math.round(M);
+    if (face.width !== N || face.height !== N) face.width = face.height = N; if (aura.width !== Q || aura.height !== Q) aura.width = aura.height = Q;
+    if (body.width !== Math.round(M) || body.height !== Math.round(M)) body.width = body.height = Math.round(M);
     const k = ss(0, .5, s.b), form = ss(.34, .54, s.b), net = ss(.54, .86, s.b), on = form * (.55 + .45 * s.live), wave = .35 + .65 * s.live;
     A.clearRect(0, 0, Q, Q); // aurora: three soft sheets that turn slowly; CSS blurs this layer
     (big ? [[1.5, .5, .63], [1.34, .65, .55], [1.2, .85, .72]] : [[1.42, .5, .25], [1.28, .6, -.35], [1.16, .8, .5]]).forEach(([g, a, v], i) => {
@@ -340,5 +340,25 @@ function heroMark(section) {
   button.addEventListener('click', press); section.addEventListener('click', tap);
   return { play, stop() { button.removeEventListener('click', press); section.removeEventListener('click', tap); mark.stop(); } };
 }
-window.KritrimWeb = { flowField, particles, pour, stepStyle, livingLogo: KritrimLogo, headerMark, heroMark };
+// Real app screens that slide by themselves, one after the other, and start again without rewinding. There is nothing to choose.
+// They wait while a mouse is over them or a finger holds them; a sideways swipe moves one along. Under reduced motion only a swipe
+// moves them. The last picture in the rail is a copy of the first, so the show can go round. stop() removes everything.
+function appTour(root) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), view = root.querySelector('.kw-tour__view'), rail = root.querySelector('.kw-tour__rail'), says = [...root.querySelectorAll('.kw-tour__say')], dots = [...root.querySelectorAll('.kw-tour__dots i')], N = says.length, EACH = 5000;
+  let at = 0, timer = 0, seen = false, hold = false, x0 = null;
+  const show = (k, ease) => { rail.style.transition = ease && !still.matches ? 'transform .8s cubic-bezier(.2,0,.2,1)' : 'none'; rail.style.transform = `translateX(${-100 * k}%)`; at = k; for (const list of [says, dots]) list.forEach((e, i) => e.classList.toggle('is-on', i === k % N)); };
+  const next = d => { if (at === N && d > 0) { show(0); rail.getBoundingClientRect(); } if (at === 0 && d < 0) { show(N); rail.getBoundingClientRect(); } show(at + d, true); };
+  const plan = () => { clearTimeout(timer); if (seen && !hold && !document.hidden && !still.matches) timer = setTimeout(() => { next(1); plan(); }, EACH); };
+  const off = new AbortController(), on = (target, type, run) => target.addEventListener(type, run, { signal: off.signal });
+  on(rail, 'transitionend', e => { if (e.target === rail && at === N) show(0); });
+  on(view, 'pointerenter', e => { if (e.pointerType === 'mouse') { hold = true; plan(); } });
+  on(view, 'pointerleave', () => { hold = false; plan(); });
+  on(view, 'pointerdown', e => { x0 = e.clientX; hold = true; plan(); });
+  on(window, 'pointerup', e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; hold = e.pointerType === 'mouse' && view.matches(':hover'); if (Math.abs(d) > 40) next(d < 0 ? 1 : -1); plan(); });
+  on(window, 'pointercancel', () => { x0 = null; hold = false; plan(); });
+  on(document, 'visibilitychange', plan); on(still, 'change', plan);
+  const IO = new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; plan(); }, { threshold: .4 }); IO.observe(view);
+  return { stop() { clearTimeout(timer); off.abort(); IO.disconnect(); } };
+}
+window.KritrimWeb = { flowField, particles, pour, stepStyle, livingLogo: KritrimLogo, headerMark, heroMark, appTour };
 })();

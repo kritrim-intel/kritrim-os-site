@@ -1,4 +1,5 @@
 import { Shell } from '../components/Layout';
+import { AppTour } from '../components/AppTour';
 import { HeroMark } from '../components/HeroMark';
 import { useLogoChapter } from '../components/flow';
 import { Accent, BASE, Cards, Heading } from '../components/parts';
@@ -88,22 +89,12 @@ export default function Home() {
       </section>
 
       <section className="section">
-        <div className="container memory">
-          <Heading large eyebrow="Memory you control" title={<>You can read <Accent>what it knows about you.</Accent></>}>
-            <p className="section-copy">Kritrim notes useful facts you tell it and lists each one in plain words. Correct a fact, pin it, delete it, or turn memory off.</p>
-            <p className="section-copy">When a reply uses a memory, Kritrim shows you which one.</p>
-          </Heading>
-          <figure className="kw-glass" data-glass>
-            <picture>
-              <source media="(max-width: 859px)" srcSet={`${BASE}assets/content/memory-small.webp`} />
-              <img src={`${BASE}assets/content/memory.webp`} alt="Kritrim’s memory screen. Memory is on. Under Facts about you it lists: The user keeps bees in Brno, with buttons to pin, edit and delete it." />
-            </picture>
-            <figcaption>Kritrim 0.0.5, with a made-up example.</figcaption>
-          </figure>
+        <div className="container">
+          <AppTour />
         </div>
       </section>
 
-      <section className="section section-compact">
+      <section className="section">
         <div className="container">
           <Heading large eyebrow="What Kritrim stands for" title={<>Four things that <Accent>stay with you.</Accent></>} />
         </div>
@@ -118,7 +109,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-compact">
+      <section className="section">
         <div className="container">
           <Heading large eyebrow="Private by design" title={<>What stays, <Accent>and what goes out.</Accent></>}>
             <div className="two-lists">
@@ -130,7 +121,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-compact">
+      <section className="section">
         <div className="container">
           <Heading large eyebrow="Getting started" title={<>Three steps, <Accent>and no account.</Accent></>}>
             <ol className="start-steps">
@@ -145,7 +136,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-compact">
+      <section className="section">
         <div className="container">
           <Heading large eyebrow="Is it for you?" title={<>A good fit, <Accent>or not yet?</Accent></>}>
             <div className="two-lists">
