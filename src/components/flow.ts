@@ -15,7 +15,7 @@ declare global {
       pour: (path: SVGPathElement, x: number, into: boolean) => void;
       stepStyle: (p: number, i: number) => { opacity: string; transform: string };
       livingLogo: (canvas: HTMLCanvasElement) => LivingLogo | null;
-      headerMark: (host: HTMLElement, options: { state: 'idle'; active: boolean }) => { play: (on: boolean) => void; stop: () => void };
+      heroMark: (section: HTMLElement) => { play: (on: boolean) => void; stop: () => void };
     };
   }
 }

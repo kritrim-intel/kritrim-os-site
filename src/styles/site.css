@@ -268,7 +268,7 @@ html:not(.js) .site-header.kw-bar {
 .home-hero {
   padding-left: max(var(--page-gutter-sm), calc((100% - var(--container-max)) / 2 + var(--page-gutter-sm)));
   padding-right: max(var(--page-gutter-sm), calc((100% - var(--container-max)) / 2 + var(--page-gutter-sm)));
-  /* The aurora reaches past its column. Only the window edge may cut it; never scroll sideways. */
+  /* The aurora reaches past its box. Only the window edge may cut it; never scroll sideways. */
   overflow-x: clip;
 }
 
@@ -279,15 +279,9 @@ html:not(.js) .site-header.kw-bar {
   }
 }
 
-/* The words stay above the aurora. A hover must not restart a paused mark. */
+/* Long words must not widen the hero's one column on a narrow phone. */
 .home-hero .hero-copy {
-  position: relative;
-  z-index: 1;
   min-width: 0;
-}
-
-.home-hero .kw-hero__mark {
-  pointer-events: none;
 }
 
 .hero-note {
